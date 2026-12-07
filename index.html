@@ -440,6 +440,78 @@ footer a{color:#ff7900;font-weight:bold}
   }
 }
 
+/* طراحی جدید دسته‌بندی‌های ALVIKO */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 16px;
+  margin: 25px 0;
+}
+
+.cat {
+  min-height: 175px;
+  padding: 12px;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+  background: #fff;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: .25s ease;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.cat img {
+  width: 100%;
+  height: 115px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.cat span {
+  display: block;
+}
+
+.cat-icon {
+  font-size: 55px;
+}
+
+.cat:hover,
+.cat.active {
+  border-color: #ff6900;
+  box-shadow: 0 5px 18px #ff690022;
+  transform: translateY(-4px);
+}
+
+.cat.active {
+  background: #fff7f0;
+  color: #e85e00;
+}
+
+@media (max-width: 600px) {
+  .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cat {
+    min-height: 155px;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .cat img {
+    height: 100px;
+  }
+}
+
 </style>
 </head>
 
