@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مدیریت فروشگاه | ZINO TECH</title>
+<title>مدیریت فروشگاه | ALVIKO</title>
 
 <style>
 *{box-sizing:border-box}
@@ -52,18 +52,6 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
 .status-cancelled{color:#b42318}
 .order-message{font-size:12px;margin-top:8px;color:#16834a;min-height:18px}
 
-.payment-status{
- display:inline-block;
- padding:6px 12px;
- border-radius:7px;
- font-size:12px;
- font-weight:bold;
-}
-.payment-paid{background:#e5f7ec;color:#16834a}
-.payment-unpaid{background:#fff3dc;color:#9a6100}
-.payment-failed{background:#fdeaea;color:#b42318}
-.payment-unknown{background:#eee;color:#555}
-
 @media(max-width:600px){
  .form-grid{grid-template-columns:1fr}
  .product{grid-template-columns:65px 1fr}
@@ -78,12 +66,13 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
 <body>
 
 <header>
-  <div class="logo">ZINO <span>TECH</span> | مدیریت</div>
+  <div class="logo">ALVIKO | مدیریت</div>
   <button id="logoutBtn">خروج از مدیریت</button>
 </header>
 
 <main class="container">
 
+<!-- بخش افزودن و ویرایش محصول -->
 <section class="panel">
   <h2 id="formTitle">افزودن محصول جدید</h2>
 
@@ -91,7 +80,15 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
     <div class="form-grid">
       <input id="name" placeholder="نام محصول" required>
       <input id="price" type="number" min="0" placeholder="قیمت به تومان" required>
-      <input id="category" placeholder="دسته‌بندی (mobile, watch, audio, accessory)">
+      <select id="category" required>
+        <option value="">انتخاب دسته‌بندی محصول</option>
+        <option value="لوازم خانگی">لوازم خانگی</option>
+        <option value="زیبایی سلامت">زیبایی سلامت</option>
+        <option value="اسپیکر">اسپیکر</option>
+        <option value="ساعت">ساعت</option>
+        <option value="پاوربانک">پاوربانک</option>
+        <option value="هدفون و هنذفری">هدفون و هنذفری</option>
+      </select>
       <input id="stock" type="number" min="0" placeholder="تعداد موجودی">
       <input id="image" placeholder="آدرس تصویر محصول">
       <input id="colors" placeholder="رنگ‌ها (مثلاً مشکی، سفید)">
@@ -107,6 +104,7 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
   <div class="message" id="formMessage"></div>
 </section>
 
+<!-- فهرست محصولات -->
 <section class="panel">
   <h2>محصولات فروشگاه</h2>
   <div id="products">
@@ -114,6 +112,7 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
   </div>
 </section>
 
+<!-- بخش سفارش‌های مشتریان -->
 <section class="panel">
   <div class="section-heading">
     <h2>سفارش‌های مشتریان</h2>
@@ -233,8 +232,8 @@ $("productForm").addEventListener("submit", async event => {
     description:$("description").value.trim()
   };
 
-  if (!data.name || !Number.isFinite(data.price) || data.price < 0) {
-    $("formMessage").textContent = "نام و قیمت معتبر وارد کن.";
+  if (!data.name || !Number.isFinite(data.price) || data.price < 0 || !data.category) {
+    $("formMessage").textContent = "نام، قیمت معتبر و دسته‌بندی محصول را انتخاب کن.";
     return;
   }
 
@@ -285,7 +284,16 @@ $("products").addEventListener("click", async event => {
 
     $("name").value = p.name || "";
     $("price").value = p.price || 0;
-    $("category").value = p.category || "";
+    const oldCategory = String(p.category || "");
+    const categorySelect = $("category");
+    const hasCategory = Array.from(categorySelect.options).some(option => option.value === oldCategory);
+    if (oldCategory && !hasCategory) {
+      const legacyOption = document.createElement("option");
+      legacyOption.value = oldCategory;
+      legacyOption.textContent = "دسته‌بندی قبلی: " + oldCategory;
+      categorySelect.appendChild(legacyOption);
+    }
+    categorySelect.value = oldCategory;
     $("stock").value = p.stock || 0;
     $("image").value = p.image_url || "";
     $("colors").value = p.colors || "";
@@ -333,6 +341,13 @@ $("products").addEventListener("click", async event => {
 
 function resetForm() {
   $("productForm").reset();
+  const categorySelect = $("category");
+  Array.from(categorySelect.options).forEach(option => {
+    if (option.value && ![
+      "لوازم خانگی", "زیبایی سلامت", "اسپیکر",
+      "ساعت", "پاوربانک", "هدفون و هنذفری"
+    ].includes(option.value)) option.remove();
+  });
   editingId = null;
   $("formTitle").textContent = "افزودن محصول جدید";
   $("saveBtn").textContent = "ثبت محصول";
@@ -357,7 +372,7 @@ function parseItems(items) {
   return [];
 }
 
-// نام محصول
+// نام محصول را از فهرست محصولات پیدا می‌کند
 function getOrderItemName(item) {
   if (item.name) return item.name;
   if (item.product_name) return item.product_name;
@@ -381,28 +396,6 @@ function getStatusText(status) {
   return statuses[status] || "نامشخص";
 }
 
-// ترجمه وضعیت پرداخت
-function getPaymentText(status) {
-  const payments = {
-    paid:"پرداخت‌شده",
-    unpaid:"پرداخت‌نشده",
-    failed:"پرداخت ناموفق"
-  };
-
-  return payments[status] || "نامشخص";
-}
-
-// کلاس وضعیت پرداخت
-function getPaymentClass(status) {
-  const classes = {
-    paid:"payment-paid",
-    unpaid:"payment-unpaid",
-    failed:"payment-failed"
-  };
-
-  return classes[status] || "payment-unknown";
-}
-
 // نمایش سفارش‌ها
 function renderOrders() {
   if (!orders.length) {
@@ -414,7 +407,6 @@ function renderOrders() {
   $("orders").innerHTML = orders.map(order => {
     const items = parseItems(order.items);
     const status = order.status || "pending";
-    const payment = order.payment_status || "unpaid";
 
     const itemsHTML = items.length
       ? items.map(item => `
@@ -449,13 +441,6 @@ function renderOrders() {
 
         <p class="order-total">
           مبلغ کل: ${Number(order.total_price || 0).toLocaleString("fa-IR")} تومان
-        </p>
-
-        <p>
-          <strong>وضعیت پرداخت:</strong>
-          <span class="payment-status ${getPaymentClass(payment)}">
-            ${escapeHTML(getPaymentText(payment))}
-          </span>
         </p>
 
         <p>
@@ -556,10 +541,8 @@ $("orders").addEventListener("change", async event => {
   }
 });
 
-// به‌روزرسانی سفارش‌ها
-$("refreshOrdersBtn").addEventListener("click", async () => {
-  await loadOrders();
-});
+// به‌روزرسانی دستی سفارش‌ها
+$("refreshOrdersBtn").addEventListener("click", loadOrders);
 
 // خروج از مدیریت
 $("logoutBtn").addEventListener("click", async () => {
