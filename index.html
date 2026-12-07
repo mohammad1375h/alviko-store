@@ -440,14 +440,29 @@ footer a{color:#ff7900;font-weight:bold}
  <div class="hero-icon">📱</div>
 </section>
 
-<section class="hero-banner">
-  <div class="hero-content">
-    <h1>فروشگاه اینترنتی ALVIKO</h1>
-    <p>تکنولوژی، زیبایی و کیفیت در یک فروشگاه</p>
-    <a href="#products">همین حالا خرید کنید</a>
-  </div>
-  <div class="hero-icon">🛍️</div>
-</section>
+
+.hero-banner {
+  width: 94%;
+  max-width: 1500px;
+  margin: 25px auto;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px #0002;
+}
+
+.hero-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media(max-width:600px) {
+  .hero-banner {
+    width: 96%;
+    margin: 15px auto;
+  }
+}
+
 
 .hero-banner {
   width: 94%;
@@ -503,6 +518,13 @@ footer a{color:#ff7900;font-weight:bold}
     font-size: 14px;
   }
 }
+
+<section class="hero-banner">
+  <img
+    src="/images/alviko-hero-banner.png"
+    alt="بنر فروشگاه اینترنتی ALVIKO"
+  >
+</section>
 
 <section class="section" id="categories">
  <div class="section-title"><h2>دسته‌بندی <span>محصولات</span></h2></div>
