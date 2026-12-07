@@ -91,7 +91,15 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
     <div class="form-grid">
       <input id="name" placeholder="نام محصول" required>
       <input id="price" type="number" min="0" placeholder="قیمت به تومان" required>
-      <input id="category" placeholder="دسته‌بندی (mobile, watch, audio, accessory)">
+     <select id="category" required>
+  <option value="">انتخاب دسته‌بندی</option>
+  <option value="لوازم خانگی">لوازم خانگی</option>
+  <option value="زیبایی و سلامت">زیبایی و سلامت</option>
+  <option value="اسپیکر">اسپیکر</option>
+  <option value="ساعت">ساعت</option>
+  <option value="پاوربانک">پاوربانک</option>
+  <option value="هدفون و هندزفری">هدفون و هندزفری</option>
+</select>
       <input id="stock" type="number" min="0" placeholder="تعداد موجودی">
       <input id="image" placeholder="آدرس تصویر محصول">
       <input id="colors" placeholder="رنگ‌ها (مثلاً مشکی، سفید)">
