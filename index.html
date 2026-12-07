@@ -837,10 +837,26 @@ async function loadProducts(){
 function renderProducts(){
  const q=document.getElementById("search").value.trim().toLowerCase();
 
- const list=products.filter(p=>
-  (activeCategory==="all"||p.category===activeCategory)&&
-  String(p.name||"").toLowerCase().includes(q)
- );
+
+const categoryAliases = {
+  home_appliance: ["home_appliance", "لوازم خانگی"],
+  beauty_health: ["beauty_health", "زیبایی و سلامت"],
+  speaker: ["speaker", "اسپیکر"],
+  watch: ["watch", "ساعت"],
+  powerbank: ["powerbank", "پاوربانک"],
+  headphones: ["headphones", "هدفون و هندزفری"]
+};
+
+const list = products.filter(p => {
+  const categoryMatches =
+    activeCategory === "all" ||
+    (categoryAliases[activeCategory] || [activeCategory])
+      .includes(String(p.category || "").trim());
+
+  return categoryMatches &&
+    String(p.name || "").toLowerCase().includes(q);
+});
+
 
  document.getElementById("productList").innerHTML=list.length
  ?list.map(p=>{
