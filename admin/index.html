@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود مدیریت | ZINO TECH</title>
+
+<style>
+
+let products = [];
+let activeCategory = "all";
+let cart = JSON.parse(localStorage.getItem("zinoCart") || "[]");
+
+function formatPrice(n) {
+  return Number(n || 0).toLocaleString("fa-IR") + " تومان";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
+
+async function loadProducts() {
+  const productList = document.getElementById("productList");
+  productList.innerHTML = '<div class="empty">در حال دریافت محصولات...</div>';
+
+  try {
+    const response = await fetch("/api/products", {
+      method: "GET",
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("خطا در دریافت محصولات");
+    }
+
+    const result = await response.json();
+
+    if (!result.success || !Array.isArray(result.products)) {
+      throw new Error("پاسخ سرور معتبر نیست");
+    }
+
+    products = result.products;
+    renderProducts();
+
+  } catch (error) {
+    console.error(error);
+    productList.innerHTML =
+      '<div class="empty">دریافت محصولات با مشکل مواجه شد. لطفاً صفحه را دوباره بارگذاری کنید.</div>';
+  }
+}
+
+function renderProducts() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+
+  const list = products.filter(p =>
+    (activeCategory === "all" || p.category === activeCategory) &&
+    String(p.name || "").toLowerCase().includes(q)
+  );
+
+  document.getElementById("productList").innerHTML = list.length
+    ? list.map(p => {
+        const image = p.image_url
+          ? `<img src="${escapeHTML(p.image_url)}"
+                  alt="${escapeHTML(p.name)}"
+                  loading="lazy"
+                  onerror="this.parentElement.innerHTML='📦'">`
+          : "📦";
+
+        const stock = Number(p.stock || 0);
+        const button = stock > 0
+          ? `<button onclick="addCart(${Number(p.id)})">افزودن به سبد خرید</button>`
+          : `<button disabled style="opacity:.5;cursor:not-allowed">ناموجود</button>`;
+
+        return `
+          <div class="product">
+            <div class="product-image">${image}</div>
+            <h3>${escapeHTML(p.name)}</h3>
+            <div class="price">${formatPrice(p.price)}</div>
+            ${p.colors ? `<div style="font-size:13px;color:#777;margin-bottom:12px">رنگ‌ها: ${escapeHTML(p.colors)}</div>` : ""}
+            ${button}
+          </div>
+        `;
+      }).join("")
+    : '<div class="empty">محصولی پیدا نشد.</div>';
+}
+
+function filterProducts(cat, btn) {
+  activeCategory = cat;
+
+  document.querySelectorAll(".cat").forEach(b =>
+    b.classList.remove("active")
+  );
+
+  btn.classList.add("active");
+  renderProducts();
+}
+
+function addCart(id) {
+  const product = products.find(p => Number(p.id) === Number(id));
+
+  if (!product) return;
+
+  if (Number(product.stock || 0) <= 0) {
+    alert("این محصول موجود نیست.");
+    return;
+  }
+
+  cart.push(id);
+  localStorage.setItem("zinoCart", JSON.stringify(cart));
+  updateCart();
+
+  alert("محصول به سبد خرید اضافه شد.");
+}
+
+function updateCart() {
+  document.getElementById("cartCount").textContent =
+    cart.length.toLocaleString("fa-IR");
+}
+
+loadProducts();
+updateCart();
+
+</style>
+</head>
+
+<body>
+<div class="login-box">
+  <div class="logo">ZINO <span>TECH</span></div>
+  <div class="subtitle">پنل مدیریت فروشگاه</div>
+
+  <form id="loginForm">
+    <input
+      type="password"
+      id="password"
+      placeholder="رمز عبور مدیریت"
+      autocomplete="current-password"
+      required
+    >
+    <button type="submit" id="loginButton">
+      ورود به پنل مدیریت
+    </button>
+  </form>
+
+  <div class="message" id="message"></div>
+  <a class="back" href="/">بازگشت به فروشگاه</a>
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
+const button = document.getElementById("loginButton");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  button.disabled = true;
+  button.textContent = "در حال بررسی...";
+  message.style.color = "#aaa";
+  message.textContent = "لطفاً صبر کنید";
+
+  try {
+    const response = await fetch("/api/admin", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        password: password.value
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "ورود ناموفق بود");
+    }
+
+    const check = await fetch("/api/admin", {
+      method: "GET",
+      credentials: "same-origin",
+      cache: "no-store"
+    });
+
+    const session = await check.json();
+
+    if (!session.success) {
+      throw new Error("نشست ورود تأیید نشد");
+    }
+
+   location.replace("/admin/dashboard.html");
+
+  } catch (error) {
+    message.style.color = "#ff7777";
+    message.textContent = error.message || "خطا در ارتباط با سرور";
+  } finally {
+    button.disabled = false;
+    button.textContent = "ورود به پنل مدیریت";
+  }
+});
+</script>
+</body>
+</html>
