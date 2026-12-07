@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت فروشگاه | ZINO TECH</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f4;color:#222;font-family:Tahoma,Arial,sans-serif}
+header{background:#151515;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:#ff7900}
+header button{background:#ff7900;color:#111;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.panel{background:white;padding:22px;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 12px #0000000c}
+h2{font-size:19px;margin-top:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:7px;font-family:inherit;font-size:14px}
+textarea{grid-column:1/-1;min-height:85px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.btn{border:0;border-radius:7px;padding:12px 18px;cursor:pointer;font-family:inherit;font-weight:bold}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.save{background:#ff7900;color:#111}
+.cancel{background:#ddd;color:#222}
+.message{margin-top:13px;font-size:13px;line-height:2}
+.product{display:grid;grid-template-columns:85px 1fr auto;align-items:center;gap:15px;border-bottom:1px solid #eee;padding:15px 0}
+.product:last-child{border:0}
+.product img{width:85px;height:85px;object-fit:cover;border-radius:8px;background:#eee}
+.product h3{font-size:15px;margin:0 0 8px}
+.product p{font-size:13px;color:#777;margin:0 0 5px}
+.product-buttons{display:flex;gap:7px;flex-wrap:wrap}
+.edit{background:#e9e9e9}
+.delete{background:#ffe2df;color:#b42318}
+.empty{text-align:center;color:#888;padding:25px}
+
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.refresh{background:#222;color:white}
+.order{border:1px solid #eee;border-radius:10px;padding:17px;margin-top:14px}
+.order-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:12px}
+.order h3{font-size:15px;margin:0}
+.order p{font-size:13px;line-height:2;margin:5px 0;color:#555;overflow-wrap:anywhere}
+.order strong{color:#222}
+.order-items{background:#f8f8f8;padding:12px;border-radius:8px;margin:10px 0}
+.order-status{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-top:12px}
+.order-status select{max-width:220px}
+.order-total{font-weight:bold;color:#d96800;font-size:15px}
+.status-pending{color:#b7791f}
+.status-confirmed{color:#16834a}
+.status-shipped{color:#2463a5}
+.status-cancelled{color:#b42318}
+.order-message{font-size:12px;margin-top:8px;color:#16834a;min-height:18px}
+
+.payment-status{
+ display:inline-block;
+ padding:6px 12px;
+ border-radius:7px;
+ font-size:12px;
+ font-weight:bold;
+}
+.payment-paid{background:#e5f7ec;color:#16834a}
+.payment-unpaid{background:#fff3dc;color:#9a6100}
+.payment-failed{background:#fdeaea;color:#b42318}
+.payment-unknown{background:#eee;color:#555}
+
+@media(max-width:600px){
+ .form-grid{grid-template-columns:1fr}
+ .product{grid-template-columns:65px 1fr}
+ .product img{width:65px;height:65px}
+ .product-buttons{grid-column:1/-1}
+ .order-status{grid-template-columns:1fr}
+ .order-status select{max-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ZINO <span>TECH</span> | مدیریت</div>
+  <button id="logoutBtn">خروج از مدیریت</button>
+</header>
+
+<main class="container">
+
+<section class="panel">
+  <h2 id="formTitle">افزودن محصول جدید</h2>
+
+  <form id="productForm">
+    <div class="form-grid">
+      <input id="name" placeholder="نام محصول" required>
+      <input id="price" type="number" min="0" placeholder="قیمت به تومان" required>
+      <input id="category" placeholder="دسته‌بندی (mobile, watch, audio, accessory)">
+      <input id="stock" type="number" min="0" placeholder="تعداد موجودی">
+      <input id="image" placeholder="آدرس تصویر محصول">
+      <input id="colors" placeholder="رنگ‌ها (مثلاً مشکی، سفید)">
+      <textarea id="description" placeholder="توضیحات محصول"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn save" id="saveBtn" type="submit">ثبت محصول</button>
+      <button class="btn cancel" id="cancelBtn" type="button" hidden>انصراف از ویرایش</button>
+    </div>
+  </form>
+
+  <div class="message" id="formMessage"></div>
+</section>
+
+<section class="panel">
+  <h2>محصولات فروشگاه</h2>
+  <div id="products">
+    <div class="empty">در حال دریافت محصولات...</div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-heading">
+    <h2>سفارش‌های مشتریان</h2>
+    <button class="btn refresh" id="refreshOrdersBtn" type="button">
+      به‌روزرسانی سفارش‌ها
+    </button>
+  </div>
+
+  <div id="orders">
+    <div class="empty">در حال دریافت سفارش‌ها...</div>
+  </div>
+</section>
+
+</main>
+
+<script>
+let products = [];
+let orders = [];
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+async function checkLogin() {
+  try {
+    const response = await fetch("/api/admin", {
+      credentials:"same-origin",
+      cache:"no-store"
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      location.replace("/admin/");
+      return false;
+    }
+
+    return true;
+  } catch {
+    location.replace("/admin/");
+    return false;
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+// دریافت محصولات
+async function loadProducts() {
+  $("products").innerHTML =
+    '<div class="empty">در حال دریافت اطلاعات...</div>';
+
+  try {
+    const response = await fetch("/api/products", {
+      cache:"no-store"
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "خطا در دریافت محصولات");
+    }
+
+    products = data.products || [];
+    renderProducts();
+
+  } catch(error) {
+    $("products").innerHTML =
+      '<div class="empty">' + escapeHTML(error.message) + '</div>';
+  }
+}
+
+// نمایش محصولات
+function renderProducts() {
+  if (!products.length) {
+    $("products").innerHTML =
+      '<div class="empty">هنوز محصولی ثبت نشده است.</div>';
+    return;
+  }
+
+  $("products").innerHTML = products.map(p => `
+    <div class="product">
+      <img src="${escapeHTML(p.image_url || "")}" alt=""
+        onerror="this.style.display='none'">
+
+      <div>
+        <h3>${escapeHTML(p.name)}</h3>
+        <p>قیمت: ${Number(p.price).toLocaleString("fa-IR")} تومان</p>
+        <p>موجودی: ${Number(p.stock || 0).toLocaleString("fa-IR")}</p>
+      </div>
+
+      <div class="product-buttons">
+        <button class="btn edit" data-edit="${Number(p.id)}">ویرایش</button>
+        <button class="btn delete" data-delete="${Number(p.id)}">حذف</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+// افزودن و ویرایش محصول
+$("productForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const data = {
+    name:$("name").value.trim(),
+    price:Number($("price").value),
+    category:$("category").value.trim(),
+    stock:Number($("stock").value || 0),
+    image_url:$("image").value.trim(),
+    colors:$("colors").value.trim(),
+    description:$("description").value.trim()
+  };
+
+  if (!data.name || !Number.isFinite(data.price) || data.price < 0) {
+    $("formMessage").textContent = "نام و قیمت معتبر وارد کن.";
+    return;
+  }
+
+  const editing = editingId !== null;
+
+  if (editing) data.id = editingId;
+
+  $("saveBtn").disabled = true;
+  $("formMessage").textContent = "در حال ذخیره...";
+
+  try {
+    const response = await fetch("/api/products", {
+      method:editing ? "PUT" : "POST",
+      credentials:"same-origin",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "ثبت محصول ناموفق بود");
+    }
+
+    $("formMessage").textContent = "محصول با موفقیت ذخیره شد.";
+    resetForm();
+    await loadProducts();
+
+  } catch(error) {
+    $("formMessage").textContent = error.message;
+  } finally {
+    $("saveBtn").disabled = false;
+  }
+});
+
+// ویرایش و حذف محصولات
+$("products").addEventListener("click", async event => {
+  const editButton = event.target.closest("[data-edit]");
+  const deleteButton = event.target.closest("[data-delete]");
+
+  if (editButton) {
+    const id = Number(editButton.dataset.edit);
+    const p = products.find(item => Number(item.id) === id);
+
+    if (!p) return;
+
+    editingId = id;
+
+    $("name").value = p.name || "";
+    $("price").value = p.price || 0;
+    $("category").value = p.category || "";
+    $("stock").value = p.stock || 0;
+    $("image").value = p.image_url || "";
+    $("colors").value = p.colors || "";
+    $("description").value = p.description || "";
+
+    $("formTitle").textContent = "ویرایش محصول";
+    $("saveBtn").textContent = "ذخیره تغییرات";
+    $("cancelBtn").hidden = false;
+
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  if (deleteButton) {
+    const id = Number(deleteButton.dataset.delete);
+    const p = products.find(item => Number(item.id) === id);
+
+    if (!p) return;
+
+    if (!confirm("محصول «" + p.name + "» حذف شود؟")) return;
+
+    deleteButton.disabled = true;
+
+    try {
+      const response = await fetch("/api/products", {
+        method:"DELETE",
+        credentials:"same-origin",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({id})
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "حذف محصول انجام نشد");
+      }
+
+      await loadProducts();
+
+    } catch(error) {
+      alert(error.message);
+      deleteButton.disabled = false;
+    }
+  }
+});
+
+function resetForm() {
+  $("productForm").reset();
+  editingId = null;
+  $("formTitle").textContent = "افزودن محصول جدید";
+  $("saveBtn").textContent = "ثبت محصول";
+  $("cancelBtn").hidden = true;
+}
+
+$("cancelBtn").addEventListener("click", resetForm);
+
+// تبدیل اقلام سفارش به آرایه
+function parseItems(items) {
+  if (Array.isArray(items)) return items;
+
+  if (typeof items === "string") {
+    try {
+      const parsed = JSON.parse(items);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  return [];
+}
+
+// نام محصول
+function getOrderItemName(item) {
+  if (item.name) return item.name;
+  if (item.product_name) return item.product_name;
+
+  const product = products.find(
+    p => Number(p.id) === Number(item.id)
+  );
+
+  return product ? product.name : "محصول شماره " + item.id;
+}
+
+// ترجمه وضعیت سفارش
+function getStatusText(status) {
+  const statuses = {
+    pending:"در انتظار بررسی",
+    confirmed:"تأیید شده",
+    shipped:"ارسال شده",
+    cancelled:"لغو شده"
+  };
+
+  return statuses[status] || "نامشخص";
+}
+
+// ترجمه وضعیت پرداخت
+function getPaymentText(status) {
+  const payments = {
+    paid:"پرداخت‌شده",
+    unpaid:"پرداخت‌نشده",
+    failed:"پرداخت ناموفق"
+  };
+
+  return payments[status] || "نامشخص";
+}
+
+// کلاس وضعیت پرداخت
+function getPaymentClass(status) {
+  const classes = {
+    paid:"payment-paid",
+    unpaid:"payment-unpaid",
+    failed:"payment-failed"
+  };
+
+  return classes[status] || "payment-unknown";
+}
+
+// نمایش سفارش‌ها
+function renderOrders() {
+  if (!orders.length) {
+    $("orders").innerHTML =
+      '<div class="empty">هنوز سفارشی ثبت نشده است.</div>';
+    return;
+  }
+
+  $("orders").innerHTML = orders.map(order => {
+    const items = parseItems(order.items);
+    const status = order.status || "pending";
+    const payment = order.payment_status || "unpaid";
+
+    const itemsHTML = items.length
+      ? items.map(item => `
+          <p>
+            ${escapeHTML(getOrderItemName(item))}
+            — تعداد: ${Number(item.qty || 0).toLocaleString("fa-IR")}
+          </p>
+        `).join("")
+      : '<p>اطلاعات اقلام سفارش موجود نیست.</p>';
+
+    return `
+      <div class="order">
+        <div class="order-top">
+          <h3>سفارش شماره ${escapeHTML(order.id)}</h3>
+          <span class="status-${escapeHTML(status)}">
+            ${escapeHTML(getStatusText(status))}
+          </span>
+        </div>
+
+        <p><strong>نام مشتری:</strong> ${escapeHTML(order.customer_name)}</p>
+        <p><strong>شماره تماس:</strong> ${escapeHTML(order.phone)}</p>
+        <p><strong>آدرس:</strong> ${escapeHTML(order.address)}</p>
+
+        ${order.description ? `
+          <p><strong>توضیحات مشتری:</strong> ${escapeHTML(order.description)}</p>
+        ` : ""}
+
+        <div class="order-items">
+          <strong>اقلام سفارش:</strong>
+          ${itemsHTML}
+        </div>
+
+        <p class="order-total">
+          مبلغ کل: ${Number(order.total_price || 0).toLocaleString("fa-IR")} تومان
+        </p>
+
+        <p>
+          <strong>وضعیت پرداخت:</strong>
+          <span class="payment-status ${getPaymentClass(payment)}">
+            ${escapeHTML(getPaymentText(payment))}
+          </span>
+        </p>
+
+        <p>
+          <strong>تاریخ ثبت:</strong>
+          ${escapeHTML(order.created_at || "ثبت نشده")}
+        </p>
+
+        <div class="order-status">
+          <label>تغییر وضعیت سفارش:</label>
+
+          <select data-order-status="${Number(order.id)}">
+            <option value="pending" ${status === "pending" ? "selected" : ""}>
+              در انتظار بررسی
+            </option>
+            <option value="confirmed" ${status === "confirmed" ? "selected" : ""}>
+              تأیید شده
+            </option>
+            <option value="shipped" ${status === "shipped" ? "selected" : ""}>
+              ارسال شده
+            </option>
+            <option value="cancelled" ${status === "cancelled" ? "selected" : ""}>
+              لغو شده
+            </option>
+          </select>
+        </div>
+
+        <div class="order-message" id="orderMessage-${Number(order.id)}"></div>
+      </div>
+    `;
+  }).join("");
+}
+
+// دریافت سفارش‌ها از API
+async function loadOrders() {
+  $("orders").innerHTML =
+    '<div class="empty">در حال دریافت سفارش‌ها...</div>';
+
+  try {
+    const response = await fetch("/api/orders", {
+      method:"GET",
+      credentials:"same-origin",
+      cache:"no-store"
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "دریافت سفارش‌ها ناموفق بود");
+    }
+
+    orders = data.orders || [];
+    renderOrders();
+
+  } catch(error) {
+    $("orders").innerHTML =
+      '<div class="empty">' + escapeHTML(error.message) + '</div>';
+  }
+}
+
+// تغییر وضعیت سفارش
+$("orders").addEventListener("change", async event => {
+  const select = event.target.closest("[data-order-status]");
+
+  if (!select) return;
+
+  const id = Number(select.dataset.orderStatus);
+  const status = select.value;
+  const message = $("orderMessage-" + id);
+
+  select.disabled = true;
+
+  if (message) message.textContent = "در حال ذخیره وضعیت...";
+
+  try {
+    const response = await fetch("/api/orders", {
+      method:"PUT",
+      credentials:"same-origin",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({id,status})
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "تغییر وضعیت انجام نشد");
+    }
+
+    if (message) message.textContent = "وضعیت سفارش ذخیره شد.";
+
+    const order = orders.find(item => Number(item.id) === id);
+    if (order) order.status = status;
+
+  } catch(error) {
+    alert(error.message);
+    await loadOrders();
+  } finally {
+    select.disabled = false;
+  }
+});
+
+// به‌روزرسانی سفارش‌ها
+$("refreshOrdersBtn").addEventListener("click", async () => {
+  await loadOrders();
+});
+
+// خروج از مدیریت
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    await fetch("/api/admin", {
+      method:"DELETE",
+      credentials:"same-origin"
+    });
+  } finally {
+    location.replace("/admin/");
+  }
+});
+
+// شروع پنل مدیریت
+(async function start() {
+  if (await checkLogin()) {
+    await loadProducts();
+    await loadOrders();
+  }
+})();
+</script>
+
+</body>
+</html>
