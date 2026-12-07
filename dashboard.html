@@ -341,14 +341,29 @@ $("products").addEventListener("click", async event => {
 
 function resetForm() {
   $("productForm").reset();
+
   const categorySelect = $("category");
+
+  const validCategories = [
+    "home_appliance",
+    "beauty_health",
+    "speaker",
+    "watch",
+    "powerbank",
+    "headphones"
+  ];
+
   Array.from(categorySelect.options).forEach(option => {
-    if (option.value && ![
-      "لوازم خانگی", "زیبایی سلامت", "اسپیکر",
-      "ساعت", "پاوربانک", "هدفون و هنذفری"
-    ].includes(option.value)) option.remove();
+    if (
+      option.value &&
+      !validCategories.includes(option.value)
+    ) {
+      option.remove();
+    }
   });
+
   editingId = null;
+
   $("formTitle").textContent = "افزودن محصول جدید";
   $("saveBtn").textContent = "ثبت محصول";
   $("cancelBtn").hidden = true;
