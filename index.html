@@ -12,13 +12,13 @@ body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f5f5f5;color:#222}
 a{text-decoration:none;color:inherit}
 button,input,textarea{font-family:inherit}
 
+/* سربرگ */
 header{
  background:#151515;color:white;padding:15px 6%;
  display:flex;align-items:center;justify-content:space-between;
  gap:18px;flex-wrap:wrap
 }
 .logo{font-size:27px;font-weight:bold;color:#ff6900}
-.logo span{color:white}
 nav{display:flex;gap:22px;flex-wrap:wrap}
 nav a{font-size:14px}
 nav a:hover{color:#ff6900}
@@ -27,6 +27,7 @@ nav a:hover{color:#ff6900}
  font-weight:bold;cursor:pointer;border:0;color:white
 }
 
+/* بنر معرفی */
 .hero{
  width:90%;max-width:1250px;margin:28px auto;min-height:320px;
  border-radius:20px;background:linear-gradient(110deg,#171717,#292929 65%,#73320e);
@@ -42,6 +43,15 @@ nav a:hover{color:#ff6900}
  padding:14px 25px;border-radius:9px;margin-top:12px
 }
 
+/* بنر تصویری */
+.hero-banner{
+ width:94%;max-width:1500px;margin:25px auto;
+ border-radius:18px;overflow:hidden;background:#151515;
+ box-shadow:0 8px 25px rgba(0,0,0,.12)
+}
+.hero-banner img{display:block;width:100%;height:auto}
+
+/* بخش‌های سایت */
 .section{width:90%;max-width:1250px;margin:40px auto}
 .section-title{
  display:flex;align-items:center;justify-content:space-between;
@@ -54,98 +64,42 @@ nav a:hover{color:#ff6900}
  width:250px;max-width:100%
 }
 
-
-
+/* دسته‌بندی‌ها */
 .categories{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:18px;
-  margin:25px 0;
+ display:grid;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:16px;margin:25px 0
 }
-
 .cat{
-  min-height:180px;
-  padding:0 0 15px;
-  border:1px solid #e8e8e8;
-  border-radius:16px;
-  background:white;
-  color:#222;
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-start;
-  gap:12px;
-  font-size:15px;
-  font-weight:bold;
-  overflow:hidden;
-  transition:all .25s ease;
-  box-shadow:0 3px 12px #0000000d;
+ min-width:0;min-height:180px;padding:12px;
+ border:1px solid #e8e8e8;border-radius:16px;
+ background:white;color:#222;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:12px;
+ font-size:14px;font-weight:bold;overflow:hidden;
+ transition:all .25s ease;
+ box-shadow:0 3px 12px #0000000d
 }
+.cat img{
+ display:block;width:100%;height:125px;
+ object-fit:contain;border-radius:10px
+}
+.cat span{display:block;text-align:center}
+.cat-icon{font-size:55px}
+.cat:hover,.cat.active{
+ border-color:#ff6900;transform:translateY(-4px);
+ box-shadow:0 7px 18px #00000018
+}
+.cat.active{background:#fff7f0;color:#c65300}
 
-.cat::before{
-  content:"";
-  display:block;
-  width:100%;
-  height:125px;
-  flex-shrink:0;
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
+/* محصولات */
+.products{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px
 }
-
-.categories .cat:nth-child(2)::before{
-  background-image:url("/images/home-appliance.jpg");
-}
-.categories .cat:nth-child(3)::before{
-  background-image:url("/images/beauty-health.jpg");
-}
-.categories .cat:nth-child(4)::before{
-  background-image:url("/images/speaker.jpg");
-}
-.categories .cat:nth-child(5)::before{
-  background-image:url("/images/watch.jpg");
-}
-.categories .cat:nth-child(6)::before{
-  background-image:url("/images/powerbank.jpg");
-}
-.categories .cat:nth-child(7)::before{
-  background-image:url("/images/headphones.jpg");
-}
-
-
-.cat:hover,
-.cat.active{
-  border-color:#ff6900;
-  transform:translateY(-4px);
-  box-shadow:0 7px 18px #00000018;
-}
-
-.cat.active{
-  background:#fff7f0;
-  color:#c65300;
-}
-
-@media(max-width:600px){
-  .categories{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-  }
-  .cat{
-    min-height:155px;
-    font-size:13px;
-  }
-  .cat::before{
-    height:105px;
-  }
-}
-
-
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .product{
  background:white;border-radius:15px;padding:16px;
  box-shadow:0 3px 15px #0000000b;transition:.2s;
- display:flex;flex-direction:column
+ display:flex;flex-direction:column;min-width:0
 }
 .product:hover{transform:translateY(-4px)}
 .product-image{
@@ -153,7 +107,7 @@ nav a:hover{color:#ff6900}
  display:flex;align-items:center;justify-content:center;
  overflow:hidden;color:#aaa;font-size:65px
 }
-.product img{width:100%;height:100%;object-fit:contain}
+.product-image img{width:100%;height:100%;object-fit:contain}
 .product h3{font-size:16px;line-height:1.9;min-height:58px;margin:15px 0 8px}
 .description{font-size:13px;line-height:1.9;color:#777;margin-bottom:8px}
 .colors{font-size:13px;color:#777;margin-bottom:10px}
@@ -167,19 +121,36 @@ nav a:hover{color:#ff6900}
 .product button:hover{background:#ff6900}
 .product button:disabled{background:#999;cursor:not-allowed}
 
+/* مزیت‌های فروشگاه */
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .feature{background:white;padding:25px;border-radius:13px;text-align:center;line-height:2}
 .feature-icon{font-size:30px}
 
+/* درباره ما */
+.about-box{
+ background:linear-gradient(120deg,#171717,#292929);
+ color:white;padding:30px;border-radius:16px;margin-top:20px;
+ line-height:2.3;border-right:5px solid #ff6900
+}
+.about-box h2,.about-box h3{color:#ff6900}
+.about-highlight{
+ background:#ff6900;color:white;padding:15px;border-radius:10px;
+ text-align:center;font-weight:bold;margin-top:20px
+}
+
+/* پایین صفحه */
 footer{
  background:#171717;color:#ddd;text-align:center;
  padding:30px 15px;line-height:2.2;margin-top:55px
 }
 footer strong{color:#ff6900}
 footer a{color:#ff7900;font-weight:bold}
-.empty{grid-column:1/-1;text-align:center;padding:30px;background:white;border-radius:12px;line-height:2}
+.empty{
+ grid-column:1/-1;text-align:center;padding:30px;
+ background:white;border-radius:12px;line-height:2
+}
 
-/* سبد خرید */
+/* پنجره سبد خرید */
 .modal{
  display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);
  z-index:1000;align-items:center;justify-content:center;padding:15px
@@ -232,6 +203,7 @@ footer a{color:#ff7900;font-weight:bold}
 .checkout-btn,.submit-order{background:#ff6900;color:white}
 .checkout-btn:disabled,.submit-order:disabled{background:#aaa;cursor:not-allowed}
 
+/* فرم سفارش */
 .checkout-area{
  display:none;margin-top:22px;padding-top:18px;border-top:1px solid #eee
 }
@@ -253,18 +225,68 @@ footer a{color:#ff7900;font-weight:bold}
 .checkout-message.show{display:block}
 .checkout-message.error{background:#ffe8e8;color:#a40000}
 .checkout-message.success{background:#e8f7ec;color:#17652c}
-.track-order-btn{
- display:inline-block;margin-top:12px;padding:11px 18px;
- background:#17652c;color:white;border-radius:8px;font-weight:bold
-}
-.track-order-btn:hover{background:#104b20}
 
-@media(max-width:850px){
+/* پاسخگوی آنلاین */
+.chat-launcher{
+ position:fixed;bottom:22px;right:22px;
+ width:62px;height:62px;border:0;border-radius:50%;
+ background:#ff6900;color:white;font-size:28px;
+ cursor:pointer;z-index:2000;box-shadow:0 5px 20px #0004
+}
+.chat-launcher:hover{background:#e85d00}
+.chat-widget{
+ display:none;position:fixed;bottom:95px;right:22px;
+ width:340px;max-width:calc(100% - 30px);
+ height:470px;max-height:70vh;background:white;
+ border-radius:16px;box-shadow:0 8px 35px #0003;
+ z-index:2000;overflow:hidden;flex-direction:column
+}
+.chat-widget.open{display:flex}
+.chat-header{
+ background:#171717;color:white;padding:16px;
+ display:flex;align-items:center;justify-content:space-between
+}
+.chat-header strong{color:#ff6900;font-size:16px}
+.chat-header small{display:block;color:#bdbdbd;margin-top:5px}
+.chat-close{
+ background:#333;color:white;border:0;border-radius:7px;
+ padding:6px 11px;cursor:pointer;font-size:18px
+}
+.chat-body{flex:1;overflow-y:auto;padding:14px;background:#f5f5f5}
+.chat-message{
+ padding:11px 13px;border-radius:12px;margin-bottom:12px;
+ font-size:13px;line-height:2;max-width:90%;white-space:pre-line
+}
+.bot-message{background:white;color:#222;border:1px solid #eee}
+.user-message{background:#ff6900;color:white;margin-right:auto}
+.chat-options{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chat-option{
+ background:white;border:1px solid #ff6900;color:#b94d00;
+ padding:8px 10px;border-radius:20px;cursor:pointer;font-size:12px
+}
+.chat-option:hover{background:#ff6900;color:white}
+.chat-input-area{
+ display:flex;gap:7px;padding:10px;border-top:1px solid #eee
+}
+.chat-input-area input{
+ flex:1;min-width:0;border:1px solid #ddd;
+ border-radius:9px;padding:11px;outline:none
+}
+.chat-input-area button{
+ border:0;border-radius:9px;padding:10px 14px;
+ background:#ff6900;color:white;cursor:pointer
+}
+
+/* تبلت */
+@media(max-width:1000px){
+ .categories{grid-template-columns:repeat(3,minmax(0,1fr))}
  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
  .hero h1{font-size:29px}
  .hero-icon{font-size:85px}
 }
-@media(max-width:500px){
+
+/* موبایل */
+@media(max-width:600px){
  header{justify-content:center;padding:16px 10px}
  .logo{font-size:25px}
  nav{justify-content:center;gap:14px}
@@ -273,8 +295,12 @@ footer a{color:#ff7900;font-weight:bold}
  .hero h1{font-size:23px}
  .hero-icon{font-size:65px}
  .hero p{font-size:13px}
+ .hero-banner{width:96%;margin:15px auto;border-radius:12px}
  .section{width:92%}
  .section-title h2{font-size:20px}
+ .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .cat{min-height:155px;padding:10px;font-size:13px}
+ .cat img{height:105px}
  .products{gap:12px}
  .product{padding:10px}
  .product-image{height:145px}
@@ -288,230 +314,9 @@ footer a{color:#ff7900;font-weight:bold}
  .cart-info h3{font-size:12px}
  .remove-btn{font-size:11px;padding:7px}
  .modal-box{padding:15px}
-}
- 
-/* پاسخگوی آنلاین ALVIKO */
-.chat-launcher{
- position:fixed;
- bottom:22px;
- right:22px;
- width:62px;
- height:62px;
- border:0;
- border-radius:50%;
- background:#ff6900;
- color:white;
- font-size:28px;
- cursor:pointer;
- z-index:2000;
- box-shadow:0 5px 20px #0004;
-}
-.chat-launcher:hover{background:#e85d00}
-
-.chat-widget{
- display:none;
- position:fixed;
- bottom:95px;
- right:22px;
- width:340px;
- max-width:calc(100% - 30px);
- height:470px;
- max-height:70vh;
- background:white;
- border-radius:16px;
- box-shadow:0 8px 35px #0003;
- z-index:2000;
- overflow:hidden;
- flex-direction:column;
-}
-.chat-widget.open{display:flex}
-
-.chat-header{
- background:#171717;
- color:white;
- padding:16px;
- display:flex;
- align-items:center;
- justify-content:space-between;
-}
-.chat-header strong{color:#ff6900;font-size:16px}
-.chat-header small{display:block;color:#bdbdbd;margin-top:5px}
-.chat-close{
- background:#333;
- color:white;
- border:0;
- border-radius:7px;
- padding:6px 11px;
- cursor:pointer;
- font-size:18px;
-}
-
-.chat-body{
- flex:1;
- overflow-y:auto;
- padding:14px;
- background:#f5f5f5;
-}
-.chat-message{
- padding:11px 13px;
- border-radius:12px;
- margin-bottom:12px;
- font-size:13px;
- line-height:2;
- max-width:90%;
- white-space:pre-line;
-}
-.bot-message{background:white;color:#222;border:1px solid #eee}
-.user-message{
- background:#ff6900;
- color:white;
- margin-right:auto;
-}
-.chat-options{
- display:flex;
- flex-wrap:wrap;
- gap:7px;
- margin-bottom:12px;
-}
-.chat-option{
- background:white;
- border:1px solid #ff6900;
- color:#b94d00;
- padding:8px 10px;
- border-radius:20px;
- cursor:pointer;
- font-size:12px;
-}
-.chat-option:hover{background:#ff6900;color:white}
-
-.chat-input-area{
- display:flex;
- gap:7px;
- padding:10px;
- border-top:1px solid #eee;
-}
-.chat-input-area input{
- flex:1;
- min-width:0;
- border:1px solid #ddd;
- border-radius:9px;
- padding:11px;
- outline:none;
-}
-.chat-input-area button{
- border:0;
- border-radius:9px;
- padding:10px 14px;
- background:#ff6900;
- color:white;
- cursor:pointer;
-}
-
-@media(max-width:500px){
  .chat-widget{right:15px;bottom:85px;width:calc(100% - 30px)}
  .chat-launcher{right:15px;bottom:15px}
 }
-
-
-
-/* بنر تصویری اصلی فروشگاه ALVIKO */
-.hero-banner {
-  width: 94%;
-  max-width: 1500px;
-  margin: 25px auto;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #151515;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-}
-
-.hero-banner img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-@media (max-width: 600px) {
-  .hero-banner {
-    width: 96%;
-    margin: 15px auto;
-    border-radius: 12px;
-  }
-}
-
-/* طراحی جدید دسته‌بندی‌های ALVIKO */
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 16px;
-  margin: 25px 0;
-}
-
-.cat {
-  min-height: 175px;
-  padding: 12px;
-  border: 1px solid #e8e8e8;
-  border-radius: 16px;
-  background: #fff;
-  color: #222;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  cursor: pointer;
-  transition: .25s ease;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-.cat img {
-  width: 100%;
-  height: 115px;
-  object-fit: contain;
-  border-radius: 10px;
-}
-
-.cat span {
-  display: block;
-}
-
-.cat-icon {
-  font-size: 55px;
-}
-
-.cat:hover,
-.cat.active {
-  border-color: #ff6900;
-  box-shadow: 0 5px 18px #ff690022;
-  transform: translateY(-4px);
-}
-
-.cat.active {
-  background: #fff7f0;
-  color: #e85e00;
-}
-
-@media (max-width: 600px) {
-  .categories {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .cat {
-    min-height: 155px;
-    padding: 10px;
-    font-size: 14px;
-  }
-
-  .cat img {
-    height: 100px;
-  }
-}
-
 </style>
 </head>
 
@@ -541,53 +346,50 @@ footer a{color:#ff7900;font-weight:bold}
 </section>
 
 <section class="hero-banner">
-  <img
-    src="/images/alviko-hero-banner.png"
-    alt="بنر فروشگاه اینترنتی ALVIKO"
-  >
+ <img src="/images/alviko-hero-banner.png" alt="بنر فروشگاه اینترنتی ALVIKO">
 </section>
 
 <section class="section" id="categories">
-  <div class="section-title">
-    <h2>دسته‌بندی <span>محصولات</span></h2>
-  </div>
+ <div class="section-title">
+  <h2>دسته‌بندی <span>محصولات</span></h2>
+ </div>
 
-  <div class="categories">
-    <button class="cat active" onclick="filterProducts('all',this)">
-      <span class="cat-icon">🛍️</span>
-      <span>همه محصولات</span>
-    </button>
+ <div class="categories">
+  <button class="cat active" onclick="filterProducts('all',this)">
+   <span class="cat-icon">🛍️</span>
+   <span>همه محصولات</span>
+  </button>
 
-    <button class="cat" onclick="filterProducts('home_appliance',this)">
-      <img src="images/home-appliance.jpg" alt="لوازم خانگی">
-      <span>لوازم خانگی</span>
-    </button>
+  <button class="cat" onclick="filterProducts('home_appliance',this)">
+   <img src="/images/home-appliance.jpg" alt="لوازم خانگی">
+   <span>لوازم خانگی</span>
+  </button>
 
-    <button class="cat" onclick="filterProducts('beauty_health',this)">
-      <img src="images/beauty-health.jpg" alt="زیبایی و سلامت">
-      <span>زیبایی و سلامت</span>
-    </button>
+  <button class="cat" onclick="filterProducts('beauty_health',this)">
+   <img src="/images/beauty-health.jpg" alt="زیبایی و سلامت">
+   <span>زیبایی و سلامت</span>
+  </button>
 
-    <button class="cat" onclick="filterProducts('speaker',this)">
-      <img src="images/speaker.jpg" alt="اسپیکر">
-      <span>اسپیکر</span>
-    </button>
+  <button class="cat" onclick="filterProducts('speaker',this)">
+   <img src="/images/speaker.jpg" alt="اسپیکر">
+   <span>اسپیکر</span>
+  </button>
 
-    <button class="cat" onclick="filterProducts('watch',this)">
-      <img src="images/watch.jpg" alt="ساعت">
-      <span>ساعت</span>
-    </button>
+  <button class="cat" onclick="filterProducts('watch',this)">
+   <img src="/images/watch.jpg" alt="ساعت">
+   <span>ساعت</span>
+  </button>
 
-    <button class="cat" onclick="filterProducts('powerbank',this)">
-      <img src="images/powerbank.jpg" alt="پاوربانک">
-      <span>پاوربانک</span>
-    </button>
+  <button class="cat" onclick="filterProducts('powerbank',this)">
+   <img src="/images/powerbank.jpg" alt="پاوربانک">
+   <span>پاوربانک</span>
+  </button>
 
-    <button class="cat" onclick="filterProducts('headphones',this)">
-      <img src="images/headphones.jpg" alt="هدفون و هندزفری">
-      <span>هدفون و هندزفری</span>
-    </button>
-  </div>
+  <button class="cat" onclick="filterProducts('headphones',this)">
+   <img src="/images/headphones.jpg" alt="هدفون و هندزفری">
+   <span>هدفون و هندزفری</span>
+  </button>
+ </div>
 </section>
 
 <section class="section" id="products">
@@ -601,116 +403,71 @@ footer a{color:#ff7900;font-weight:bold}
  </div>
 </section>
 
-
 <section class="section" id="about">
-
  <div class="section-title">
   <h2>درباره <span>ALVIKO</span></h2>
  </div>
 
- <div style="
- background:linear-gradient(120deg,#171717,#292929);
- color:white;
- padding:30px;
- border-radius:16px;
- margin-top:20px;
- line-height:2.3;
- border-right:5px solid #ff6900;
- ">
-
-  <h2 style="color:#ff6900;margin-top:0">
-   به دنیای تکنولوژی خوش آمدید!
-  </h2>
-
+ <div class="about-box">
+  <h2>به دنیای تکنولوژی خوش آمدید!</h2>
   <p>
    ALVIKO یک فروشگاه اینترنتی در حوزه محصولات دیجیتال و تکنولوژی است
    که با هدف فراهم کردن تجربه‌ای آسان و لذت‌بخش از خرید آنلاین فعالیت می‌کند.
   </p>
-
   <p>
    ما تلاش می‌کنیم مجموعه‌ای متنوع از محصولات برندهای مختلف را در اختیار شما قرار دهیم؛
    از لوازم خانگی و محصولات زیبایی و سلامت گرفته تا اسپیکر، ساعت، پاوربانک و هدفون و هندزفری.
   </p>
-
-  <h3 style="color:#ff6900">هدف ما چیست؟</h3>
-
+  <h3>هدف ما چیست؟</h3>
   <ul style="padding-right:22px">
    <li>تنوع محصولات از برندهای مختلف</li>
    <li>ارائه اطلاعات شفاف درباره محصولات</li>
    <li>آسان‌تر کردن فرایند خرید و ثبت سفارش</li>
    <li>پاسخ‌گویی و پشتیبانی از مشتریان</li>
   </ul>
-
-  <h3 style="color:#ff6900">چرا ALVIKO؟</h3>
-
+  <h3>چرا ALVIKO؟</h3>
   <p>
    ما معتقدیم خرید محصولات تکنولوژی باید ساده، شفاف و لذت‌بخش باشد.
    هدف ما ایجاد تجربه‌ای خوب برای مشتریان و جلب اعتماد شماست.
   </p>
-
-  <div style="
-   background:#ff6900;
-   color:white;
-   padding:15px;
-   border-radius:10px;
-   text-align:center;
-   font-weight:bold;
-   margin-top:20px;
-   ">
-   ALVIKO؛ دنیای تکنولوژی، انتخاب‌های بیشتر.
-  </div>
-
+  <div class="about-highlight">ALVIKO؛ دنیای تکنولوژی، انتخاب‌های بیشتر.</div>
  </div>
 
  <div class="features" style="margin-top:22px">
-
   <div class="feature">
    <div class="feature-icon">📱</div>
    <b>تنوع محصولات</b>
    <div>محصولات دیجیتال از برندهای مختلف</div>
   </div>
-
   <div class="feature">
    <div class="feature-icon">🛒</div>
    <b>خرید آسان</b>
    <div>مشاهده محصولات و ثبت سفارش آنلاین</div>
   </div>
-
   <div class="feature">
    <div class="feature-icon">💬</div>
    <b>ارتباط با ما</b>
    <div>پاسخ‌گویی به پرسش‌های مشتریان</div>
   </div>
-
  </div>
-
 </section>
-
-
 
 <footer>
  <strong>ALVIKO</strong><br>
- فروشگاه محصولات شیائومی و تکنولوژی<br>
-
+ فروشگاه اینترنتی محصولات دیجیتال، لوازم خانگی و تجهیزات هوشمند
  <div style="margin-top:15px">
   <b>تماس با ما</b><br>
   <a href="tel:09165702975" dir="ltr">0916-570-2975</a><br>
-  <a href="https://wa.me/989165702975" target="_blank" rel="noopener">
-   ارتباط با ما در واتساپ
-  </a>
+  <a href="https://wa.me/989165702975" target="_blank" rel="noopener">ارتباط با ما در واتساپ</a>
  </div>
-
  <div style="margin-top:15px">
   <a href="/track-order">پیگیری سفارش مشتریان</a>
  </div>
-
  تمامی حقوق محفوظ است.
 </footer>
 
-
-<button class="chat-launcher" onclick="toggleChat()" aria-label="باز کردن پشتیبانی">
- 💬
-</button>
+<!-- دکمه پشتیبانی -->
+<button class="chat-launcher" onclick="toggleChat()" aria-label="باز کردن پشتیبانی">💬</button>
 
 <div class="chat-widget" id="chatWidget">
  <div class="chat-header">
@@ -726,7 +483,6 @@ footer a{color:#ff7900;font-weight:bold}
    سلام! 👋 به فروشگاه ALVIKO خوش آمدید.
    چه کمکی می‌توانم به شما بکنم؟
   </div>
-
   <div class="chat-options">
    <button class="chat-option" onclick="chatReply('محصولات')">🛍️ معرفی محصولات</button>
    <button class="chat-option" onclick="chatReply('خرید')">🛒 راهنمای خرید</button>
@@ -745,6 +501,7 @@ footer a{color:#ff7900;font-weight:bold}
  </div>
 </div>
 
+<!-- پنجره سبد خرید -->
 <div class="modal" id="cartModal" onclick="modalBackgroundClick(event)">
  <div class="modal-box">
   <div class="modal-header">
@@ -767,34 +524,28 @@ footer a{color:#ff7900;font-weight:bold}
 
   <div class="checkout-area" id="checkoutArea">
    <h3>📝 اطلاعات تحویل سفارش</h3>
-
    <form id="checkoutForm">
     <div class="checkout-field">
      <label for="checkoutName">نام و نام خانوادگی *</label>
      <input id="checkoutName" name="customer_name" maxlength="120" required autocomplete="name" placeholder="نام گیرنده">
     </div>
-
     <div class="checkout-field">
      <label for="checkoutPhone">شماره تماس *</label>
      <input id="checkoutPhone" name="phone" type="tel" maxlength="30" required autocomplete="tel" placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷">
     </div>
-
     <div class="checkout-field">
      <label for="checkoutAddress">نشانی کامل *</label>
      <textarea id="checkoutAddress" name="address" maxlength="1000" required autocomplete="street-address" placeholder="استان، شهر، خیابان، پلاک و واحد"></textarea>
     </div>
-
     <div class="checkout-field">
      <label for="checkoutDescription">توضیحات سفارش (اختیاری)</label>
      <textarea id="checkoutDescription" name="description" maxlength="1000" placeholder="توضیحات تکمیلی، رنگ یا زمان مناسب تحویل..."></textarea>
     </div>
-
     <div class="checkout-actions">
      <button class="submit-order" id="submitOrder" type="submit">ثبت نهایی سفارش</button>
      <button class="back-cart" type="button" onclick="hideCheckout()">بازگشت به سبد خرید</button>
     </div>
    </form>
-
    <div class="checkout-message" id="checkoutMessage" role="status" aria-live="polite"></div>
   </div>
  </div>
@@ -804,20 +555,18 @@ footer a{color:#ff7900;font-weight:bold}
 let products=[];
 let activeCategory="all";
 
+/* سبد خرید ذخیره‌شده */
 function loadSavedCart(){
  try{
   const saved=JSON.parse(localStorage.getItem("zinoCart")||"[]");
   if(!Array.isArray(saved))return [];
-
   return saved.map(item=>{
    if(typeof item==="object"&&item!==null){
     return {id:Number(item.id),qty:Math.max(1,Number(item.qty)||1)};
    }
    return {id:Number(item),qty:1};
   }).filter(item=>Number.isFinite(item.id));
- }catch(e){
-  return [];
- }
+ }catch(e){return []}
 }
 
 let cart=loadSavedCart();
@@ -827,35 +576,39 @@ function saveCart(){
  updateCart();
 }
 
-/* پاسخگوی آنلاین ALVIKO */
+/* ابزارهای عمومی */
+function formatPrice(n){
+ return Number(n||0).toLocaleString("fa-IR")+" تومان";
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+
+/* پاسخگوی آنلاین */
 function toggleChat(){
- const widget=document.getElementById("chatWidget");
- if(widget) widget.classList.toggle("open");
+ document.getElementById("chatWidget").classList.toggle("open");
 }
 
 function addChatMessage(message,type){
  const body=document.getElementById("chatBody");
  const item=document.createElement("div");
-
- item.className="chat-message "+
-  (type==="user"?"user-message":"bot-message");
-
+ item.className="chat-message "+(type==="user"?"user-message":"bot-message");
  item.textContent=message;
  body.appendChild(item);
  body.scrollTop=body.scrollHeight;
 }
 
 function getProductsForChat(){
- if(!Array.isArray(products)||products.length===0){
-  return "هنوز محصولی برای نمایش دریافت نشده است. چند لحظه دیگر دوباره امتحان کنید.";
- }
-
+ if(!products.length)return "هنوز محصولی برای نمایش دریافت نشده است. چند لحظه دیگر دوباره امتحان کنید.";
  const available=products.filter(p=>Number(p.stock||0)>0);
  const list=available.length?available:products;
  return list.slice(0,10).map((p,index)=>{
   const stock=Number(p.stock||0);
   return `${index+1}) ${p.name}\nقیمت: ${formatPrice(p.price)}\nوضعیت: ${stock>0?`موجود (${stock.toLocaleString("fa-IR")} عدد)`:"ناموجود"}`;
- }).join("\n\n") + (list.length>10?"\n\nبرای دیدن همه محصولات به بخش محصولات سایت مراجعه کنید.":"");
+ }).join("\n\n")+(list.length>10?"\n\nبرای دیدن همه محصولات به بخش محصولات سایت مراجعه کنید.":"");
 }
 
 function findProductForChat(query){
@@ -863,14 +616,13 @@ function findProductForChat(query){
  if(!normalized)return null;
  return products.find(p=>{
   const name=String(p.name||"").toLowerCase();
-  return name && (normalized.includes(name)||name.split(/\s+/).some(word=>word.length>2&&normalized.includes(word)));
+  return name&&(normalized.includes(name)||name.split(/\s+/).some(word=>word.length>2&&normalized.includes(word)));
  });
 }
 
 function chatReply(topic){
  addChatMessage(topic,"user");
  let answer="";
-
  if(topic==="محصولات"||topic==="قیمت"){
   answer=getProductsForChat();
  }else{
@@ -890,7 +642,6 @@ function sendChat(){
  const input=document.getElementById("chatInput");
  const message=input.value.trim();
  if(!message)return;
-
  addChatMessage(message,"user");
  input.value="";
  const q=message.replace(/\s+/g," ").toLowerCase();
@@ -901,119 +652,74 @@ function sendChat(){
   const stock=Number(matchedProduct.stock||0);
   answer=`${matchedProduct.name}\nقیمت: ${formatPrice(matchedProduct.price)}\nوضعیت موجودی: ${stock>0?`موجود (${stock.toLocaleString("fa-IR")} عدد)`:"در حال حاضر ناموجود"}`;
   if(matchedProduct.description)answer+=`\nتوضیحات: ${matchedProduct.description}`;
- }
- else if(q.includes("محصول")||q.includes("لیست")||q.includes("چه دارید")||q.includes("چی دارید")){
+ }else if(q.includes("محصول")||q.includes("لیست")||q.includes("چه دارید")||q.includes("چی دارید")){
   answer=getProductsForChat();
- }
- else if(q.includes("قیمت")||q.includes("ارزان")||q.includes("گران")){
+ }else if(q.includes("قیمت")||q.includes("ارزان")||q.includes("گران")){
   answer="قیمت‌های ثبت‌شده در فروشگاه:\n\n"+getProductsForChat();
- }
- else if(q.includes("موجود")||q.includes("موجودی")){
+ }else if(q.includes("موجود")||q.includes("موجودی")){
   const available=products.filter(p=>Number(p.stock||0)>0);
   answer=available.length
    ?"محصولات موجود:\n\n"+available.slice(0,10).map(p=>`${p.name} — ${formatPrice(p.price)} (موجودی: ${Number(p.stock).toLocaleString("fa-IR")})`).join("\n")
    :"در حال حاضر محصولی با موجودی بیشتر از صفر ثبت نشده است.";
- }
- else if(q.includes("سفارش")||q.includes("پیگیری")){
+ }else if(q.includes("سفارش")||q.includes("پیگیری")){
   answer="برای پیگیری سفارش از این لینک استفاده کنید:\n/track-order";
- }
- else if(q.includes("خرید")||q.includes("سبد")){
+ }else if(q.includes("خرید")||q.includes("سبد")){
   answer="محصول را به سبد خرید اضافه کنید و سپس اطلاعات تحویل را وارد و سفارش را ثبت کنید.";
- }
- else if(q.includes("پرداخت")||q.includes("پول")){
+ }else if(q.includes("پرداخت")||q.includes("پول")){
   answer="صفحه پرداخت فعلی آزمایشی است و پرداخت واقعی هنوز فعال نشده است.";
- }
- else if(q.includes("ارسال")||q.includes("پست")){
+ }else if(q.includes("ارسال")||q.includes("پست")){
   answer="برای اطلاع از شرایط ارسال با پشتیبانی فروشگاه تماس بگیرید.";
- }
- else if(q.includes("سلام")){
+ }else if(q.includes("سلام")){
   answer="سلام! خوش آمدید 🌹 نام محصول یا سؤال خود را بنویسید تا راهنمایی‌تان کنم.";
- }
- else if(q.includes("تماس")||q.includes("تلفن")||q.includes("واتساپ")){
+ }else if(q.includes("تماس")||q.includes("تلفن")||q.includes("واتساپ")){
   answer="شماره تماس: 0916-570-2975\nواتساپ: https://wa.me/989165702975";
  }
-
  setTimeout(()=>addChatMessage(answer,"bot"),250);
 }
 
-
-function formatPrice(n){
- return Number(n||0).toLocaleString("fa-IR")+" تومان";
-}
-
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[char]));
-}
-
+/* دریافت محصولات */
 async function loadProducts(){
  const productList=document.getElementById("productList");
  productList.innerHTML='<div class="empty">در حال دریافت محصولات...</div>';
-
  try{
   const response=await fetch("/api/products",{method:"GET",cache:"no-store"});
   if(!response.ok)throw new Error("خطا در سرور");
-
   const result=await response.json();
-
-  if(!result.success||!Array.isArray(result.products)){
-   throw new Error("اطلاعات نامعتبر");
-  }
-
+  if(!result.success||!Array.isArray(result.products))throw new Error("اطلاعات نامعتبر");
   products=result.products;
   renderProducts();
   renderCart();
-
  }catch(error){
   console.error(error);
   productList.innerHTML='<div class="empty">دریافت محصولات با مشکل مواجه شد. صفحه را دوباره بارگذاری کنید.</div>';
  }
 }
 
+/* نمایش و فیلتر محصولات */
+const categoryMap={
+ home_appliance:["home_appliance","لوازم خانگی"],
+ beauty_health:["beauty_health","زیبایی و سلامت"],
+ speaker:["speaker","اسپیکر"],
+ watch:["watch","ساعت"],
+ powerbank:["powerbank","پاوربانک"],
+ headphones:["headphones","هدفون و هندزفری"]
+};
+
 function renderProducts(){
  const q=document.getElementById("search").value.trim().toLowerCase();
-
-
-const categoryAliases = {
-  home_appliance: ["home_appliance", "لوازم خانگی"],
-  beauty_health: ["beauty_health", "زیبایی و سلامت"],
-  speaker: ["speaker", "اسپیکر"],
-  watch: ["watch", "ساعت"],
-  powerbank: ["powerbank", "پاوربانک"],
-  headphones: ["headphones", "هدفون و هندزفری"]
-};
-
-const categoryMap = {
-  home_appliance: ["home_appliance", "لوازم خانگی"],
-  beauty_health: ["beauty_health", "زیبایی و سلامت"],
-  speaker: ["speaker", "اسپیکر"],
-  watch: ["watch", "ساعت"],
-  powerbank: ["powerbank", "پاوربانک"],
-  headphones: ["headphones", "هدفون و هندزفری"]
-};
-
-const list = products.filter(p => {
-  const categoryMatch =
-    activeCategory === "all" ||
-    (categoryMap[activeCategory] || [activeCategory]).includes(p.category);
-
-  const searchMatch = String(p.name || "")
-    .toLowerCase()
-    .includes(q);
-
-  return categoryMatch && searchMatch;
-});
-
+ const list=products.filter(p=>{
+  const categoryMatch=activeCategory==="all"||
+   (categoryMap[activeCategory]||[activeCategory]).includes(p.category);
+  const searchMatch=String(p.name||"").toLowerCase().includes(q);
+  return categoryMatch&&searchMatch;
+ });
 
  document.getElementById("productList").innerHTML=list.length
  ?list.map(p=>{
   const stock=Number(p.stock||0);
-
   const imageHTML=p.image_url
-   ?`<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='📦'">`
+   ?`<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='📦'">`
    :"📦";
-
   return `
    <div class="product">
     <div class="product-image">${imageHTML}</div>
@@ -1037,22 +743,16 @@ function filterProducts(cat,btn){
  renderProducts();
 }
 
+/* مدیریت سبد خرید */
 function addCart(id){
  const product=products.find(p=>Number(p.id)===Number(id));
  if(!product){alert("محصول پیدا نشد.");return;}
-
  const stock=Number(product.stock||0);
  const existing=cart.find(item=>item.id===Number(id));
  const currentQty=existing?existing.qty:0;
-
- if(currentQty>=stock){
-  alert("بیشتر از موجودی محصول نمی‌توانید اضافه کنید.");
-  return;
- }
-
+ if(currentQty>=stock){alert("بیشتر از موجودی محصول نمی‌توانید اضافه کنید.");return;}
  if(existing)existing.qty++;
  else cart.push({id:Number(id),qty:1});
-
  saveCart();
  renderCart();
  alert("محصول به سبد خرید اضافه شد.");
@@ -1066,17 +766,12 @@ function updateCart(){
 function renderCart(){
  const container=document.getElementById("cartItems");
  let total=0;
-
- const validCart=cart.filter(item=>
-  products.some(p=>Number(p.id)===item.id)
- );
-
+ const validCart=cart.filter(item=>products.some(p=>Number(p.id)===item.id));
  if(validCart.length!==cart.length){
   cart=validCart;
   localStorage.setItem("zinoCart",JSON.stringify(cart));
   updateCart();
  }
-
  if(cart.length===0){
   container.innerHTML='<div class="empty">سبد خرید شما خالی است.</div>';
   document.getElementById("cartTotal").textContent=formatPrice(0);
@@ -1084,20 +779,15 @@ function renderCart(){
   document.getElementById("checkoutArea").classList.remove("show");
   return;
  }
-
  document.getElementById("cartActions").style.display="flex";
-
  container.innerHTML=cart.map(item=>{
   const product=products.find(p=>Number(p.id)===item.id);
   if(!product)return "";
-
   const price=Number(product.price||0);
   total+=price*item.qty;
-
   const img=product.image_url
    ?`<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}">`
    :`<div>📦</div>`;
-
   return `
    <div class="cart-item">
     ${img}
@@ -1113,28 +803,16 @@ function renderCart(){
     <button class="remove-btn" onclick="removeCart(${item.id})">حذف</button>
    </div>`;
  }).join("");
-
  document.getElementById("cartTotal").textContent=formatPrice(total);
 }
 
 function changeQty(id,change){
  const item=cart.find(i=>i.id===id);
  const product=products.find(p=>Number(p.id)===id);
-
  if(!item||!product)return;
-
  const newQty=item.qty+change;
-
- if(newQty<=0){
-  removeCart(id);
-  return;
- }
-
- if(newQty>Number(product.stock||0)){
-  alert("موجودی کافی نیست.");
-  return;
- }
-
+ if(newQty<=0){removeCart(id);return;}
+ if(newQty>Number(product.stock||0)){alert("موجودی کافی نیست.");return;}
  item.qty=newQty;
  saveCart();
  renderCart();
@@ -1149,7 +827,6 @@ function removeCart(id){
 function clearCart(){
  if(!cart.length)return;
  if(!confirm("سبد خرید کاملاً خالی شود؟"))return;
-
  cart=[];
  saveCart();
  renderCart();
@@ -1160,32 +837,22 @@ function openCart(){
  renderCart();
  document.getElementById("cartModal").classList.add("show");
 }
-
 function closeCart(){
  document.getElementById("cartModal").classList.remove("show");
 }
-
 function modalBackgroundClick(event){
  if(event.target.id==="cartModal")closeCart();
 }
 
+/* فرم ثبت سفارش */
 function showCheckout(){
- if(!cart.length){
-  alert("سبد خرید شما خالی است.");
-  return;
- }
-
+ if(!cart.length){alert("سبد خرید شما خالی است.");return;}
  document.getElementById("checkoutForm").style.display="block";
  document.getElementById("checkoutArea").classList.add("show");
-
  const message=document.getElementById("checkoutMessage");
  message.className="checkout-message";
  message.textContent="";
-
- document.getElementById("checkoutArea").scrollIntoView({
-  behavior:"smooth",
-  block:"nearest"
- });
+ document.getElementById("checkoutArea").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
 function hideCheckout(){
@@ -1198,10 +865,8 @@ function showCheckoutMessage(message,type){
  box.className="checkout-message show "+type;
 }
 
-/* ثبت سفارش */
 document.getElementById("checkoutForm").addEventListener("submit",async event=>{
  event.preventDefault();
-
  if(!cart.length){
   showCheckoutMessage("سبد خرید شما خالی است.","error");
   return;
@@ -1216,10 +881,7 @@ document.getElementById("checkoutForm").addEventListener("submit",async event=>{
   phone:document.getElementById("checkoutPhone").value.trim(),
   address:document.getElementById("checkoutAddress").value.trim(),
   description:document.getElementById("checkoutDescription").value.trim(),
-  items:cart.map(item=>({
-   id:item.id,
-   qty:item.qty
-  }))
+  items:cart.map(item=>({id:item.id,qty:item.qty}))
  };
 
  try{
@@ -1238,8 +900,6 @@ document.getElementById("checkoutForm").addEventListener("submit",async event=>{
   }
 
   const orderNumber=result.order_id??result.id??"";
-
-  // محاسبه مبلغ سفارش پیش از خالی کردن سبد خرید
   const orderTotal=cart.reduce((sum,item)=>{
    const product=products.find(p=>Number(p.id)===Number(item.id));
    return sum+(Number(product?.price||0)*Number(item.qty||0));
@@ -1253,7 +913,6 @@ document.getElementById("checkoutForm").addEventListener("submit",async event=>{
   saveCart();
   renderCart();
 
-  // انتقال به صفحه پرداخت آزمایشی
   const paymentUrl="/payment.html?order_id="+
    encodeURIComponent(orderNumber)+
    "&amount="+encodeURIComponent(orderTotal);
@@ -1263,7 +922,6 @@ document.getElementById("checkoutForm").addEventListener("submit",async event=>{
  }catch(error){
   console.error(error);
   showCheckoutMessage(error.message||"ارتباط با سرور برقرار نشد. دوباره تلاش کنید.","error");
-
  }finally{
   button.disabled=false;
   button.textContent="ثبت نهایی سفارش";
