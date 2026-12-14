@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALVIKO | مدیریت فروشگاه </title>
+<title>ALVIKO | مدیریت فروشگاه</title>
 
 <style>
 *{box-sizing:border-box}
@@ -41,7 +41,9 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
 .empty{text-align:center;color:#888;padding:25px}
 
 .section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.section-actions{display:flex;gap:8px;flex-wrap:wrap}
 .refresh{background:#222;color:white}
+.delete-all{background:#b42318;color:white}
 .order{border:1px solid #eee;border-radius:10px;padding:17px;margin-top:14px}
 .order-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:12px}
 .order h3{font-size:15px;margin:0}
@@ -76,6 +78,8 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
  .product-buttons{grid-column:1/-1}
  .order-status{grid-template-columns:1fr}
  .order-status select{max-width:100%}
+ .section-actions{width:100%}
+ .section-actions button{flex:1}
 }
 </style>
 </head>
@@ -96,16 +100,19 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
     <div class="form-grid">
       <input id="name" placeholder="نام محصول" required>
       <input id="price" type="number" min="0" placeholder="قیمت به تومان" required>
-     <select id="category" required>
-  <option value="">انتخاب دسته‌بندی</option>
-  <option value="لوازم خانگی">لوازم خانگی</option>
-  <option value="زیبایی و سلامت">زیبایی و سلامت</option>
-  <option value="اسپیکر">اسپیکر</option>
-  <option value="ساعت">ساعت</option>
-  <option value="پاوربانک">پاوربانک</option>
-  <option value="هدفون و هندزفری">هدفون و هندزفری</option>
-</select>
+
+      <select id="category" required>
+        <option value="">انتخاب دسته‌بندی</option>
+        <option value="لوازم خانگی">لوازم خانگی</option>
+        <option value="زیبایی و سلامت">زیبایی و سلامت</option>
+        <option value="اسپیکر">اسپیکر</option>
+        <option value="ساعت">ساعت</option>
+        <option value="پاوربانک">پاوربانک</option>
+        <option value="هدفون و هندزفری">هدفون و هندزفری</option>
+      </select>
+
       <input id="stock" type="number" min="0" placeholder="تعداد موجودی">
+
       <div class="image-upload">
         <label for="imageFile">تصویر محصول</label>
         <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
@@ -115,6 +122,7 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
           <span id="imagePreviewText">هنوز تصویری انتخاب نشده است.</span>
         </div>
       </div>
+
       <input id="colors" placeholder="رنگ‌ها (مثلاً مشکی، سفید)">
       <textarea id="description" placeholder="توضیحات محصول"></textarea>
     </div>
@@ -138,9 +146,16 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
 <section class="panel">
   <div class="section-heading">
     <h2>سفارش‌های مشتریان</h2>
-    <button class="btn refresh" id="refreshOrdersBtn" type="button">
-      به‌روزرسانی سفارش‌ها
-    </button>
+
+    <div class="section-actions">
+      <button class="btn refresh" id="refreshOrdersBtn" type="button">
+        به‌روزرسانی سفارش‌ها
+      </button>
+
+      <button class="btn delete-all" id="deleteAllOrdersBtn" type="button">
+        حذف تمام سفارش‌ها
+      </button>
+    </div>
   </div>
 
   <div id="orders">
@@ -246,6 +261,7 @@ $("imageFile").addEventListener("change", async () => {
   if (!file) return;
 
   const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+
   if (!allowedTypes.includes(file.type)) {
     $("formMessage").textContent = "فرمت تصویر باید JPG، PNG، WEBP یا GIF باشد.";
     $("imageFile").value = "";
@@ -272,6 +288,7 @@ $("imageFile").addEventListener("change", async () => {
     });
 
     const result = await response.json();
+
     if (!response.ok || !result.success || !result.image_url) {
       throw new Error(result.error || "آپلود تصویر ناموفق بود");
     }
@@ -281,6 +298,7 @@ $("imageFile").addEventListener("change", async () => {
     $("imagePreview").hidden = false;
     $("imagePreviewText").textContent = "تصویر با موفقیت آپلود شد.";
     $("formMessage").textContent = "تصویر آماده ثبت محصول است.";
+
   } catch (error) {
     $("formMessage").textContent = error.message;
     $("imageFile").value = "";
@@ -359,6 +377,7 @@ $("products").addEventListener("click", async event => {
     $("stock").value = p.stock || 0;
     $("image").value = p.image_url || "";
     $("imageFile").value = "";
+
     if (p.image_url) {
       $("imagePreview").src = p.image_url;
       $("imagePreview").hidden = false;
@@ -368,6 +387,7 @@ $("products").addEventListener("click", async event => {
       $("imagePreview").hidden = true;
       $("imagePreviewText").textContent = "هنوز تصویری انتخاب نشده است.";
     }
+
     $("colors").value = p.colors || "";
     $("description").value = p.description || "";
 
@@ -643,6 +663,64 @@ $("orders").addEventListener("change", async event => {
 // به‌روزرسانی سفارش‌ها
 $("refreshOrdersBtn").addEventListener("click", async () => {
   await loadOrders();
+});
+
+// حذف تمام سفارش‌ها
+$("deleteAllOrdersBtn").addEventListener("click", async () => {
+
+  if (!orders.length) {
+    alert("هیچ سفارشی برای حذف وجود ندارد.");
+    return;
+  }
+
+  const firstConfirm = confirm(
+    "آیا مطمئنی می‌خواهی تمام سفارش‌های ثبت‌شده را حذف کنی؟"
+  );
+
+  if (!firstConfirm) return;
+
+  const secondConfirm = confirm(
+    "هشدار: این عملیات قابل بازگشت نیست و تمام سفارش‌ها برای همیشه حذف می‌شوند. ادامه می‌دهی؟"
+  );
+
+  if (!secondConfirm) return;
+
+  const button = $("deleteAllOrdersBtn");
+  button.disabled = true;
+  button.textContent = "در حال حذف سفارش‌ها...";
+
+  try {
+    const response = await fetch("/api/orders", {
+      method:"DELETE",
+      credentials:"same-origin",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({
+        confirm:"DELETE_ALL_TEST_ORDERS"
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "حذف سفارش‌ها ناموفق بود");
+    }
+
+    orders = [];
+    renderOrders();
+
+    alert(
+      Number(result.deleted || 0).toLocaleString("fa-IR") +
+      " سفارش با موفقیت حذف شد."
+    );
+
+  } catch(error) {
+    alert(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "حذف تمام سفارش‌ها";
+  }
 });
 
 // خروج از مدیریت
