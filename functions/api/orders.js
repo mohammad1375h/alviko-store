@@ -310,3 +310,35 @@ export async function onRequestPut({ request, env }) {
     }, 500);
   }
 }
+
+// پاک کردن همه سفارش‌ها فقط با نشست معتبر مدیر و عبارت تأیید صریح
+export async function onRequestDelete({ request, env }) {
+  const denied = await requireAdmin(request, env);
+  if (denied) return denied;
+
+  try {
+    const data = await request.json().catch(() => ({}));
+
+    if (data.confirm !== "DELETE_ALL_TEST_ORDERS") {
+      return json({
+        success: false,
+        error: "برای حذف همه سفارش‌ها، تأیید صریح لازم است"
+      }, 400);
+    }
+
+    const result = await env.DB.prepare(
+      "DELETE FROM orders"
+    ).run();
+
+    return json({
+      success: true,
+      deleted: result.meta.changes || 0,
+      message: "همه سفارش‌ها حذف شدند"
+    });
+  } catch (error) {
+    return json({
+      success: false,
+      error: "خطا در حذف سفارش‌ها"
+    }, 500);
+  }
+}
