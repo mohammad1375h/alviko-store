@@ -150,34 +150,159 @@ footer a{color:#ff7900;font-weight:bold}
  .chat-widget{right:15px;bottom:85px;width:calc(100% - 30px)}
  .chat-launcher{right:15px;bottom:15px}
 }
+
+/* ALVIKO modern storefront refresh */
+:root{--ink:#20202a;--muted:#777787;--violet:#6546a5;--violet-soft:#f3f1f7;--line:#eceaf0}
+body{background:#fff;color:var(--ink);overflow-x:hidden}
+.site-header{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.96);color:var(--ink);padding:14px 5%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:26px;border-bottom:1px solid #f0eef3;box-shadow:0 4px 22px #28203908;backdrop-filter:blur(12px)}
+.logo{font-size:29px;letter-spacing:1px;color:#6546a5;font-weight:900}
+.logo span{color:#b6a6d4}
+.main-nav{display:flex;justify-content:center;gap:clamp(12px,2vw,28px);flex-wrap:wrap}
+.main-nav a{font-size:13px;color:#555363;white-space:nowrap;transition:.2s}
+.main-nav a:hover{color:var(--violet)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.header-search{height:42px;width:205px;border:1px solid var(--line);background:#faf9fc;border-radius:24px;display:flex;align-items:center;padding:0 13px;gap:8px;color:#8b7aa9}
+.header-search span{font-size:24px;line-height:1}
+.header-search input{border:0;outline:0;background:transparent;width:100%;min-width:0;font-size:12px;color:#333}
+.cart{background:#6546a5;padding:11px 15px;border-radius:24px;font-size:12px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.cart:hover{background:#4f367f}
+.cart b{background:#fff;color:#6546a5;border-radius:20px;min-width:20px;padding:2px 5px}
+.store-hero{width:92%;max-width:1320px;min-height:390px;margin:30px auto 24px;padding:48px 6%;border-radius:25px;background:linear-gradient(112deg,#f2f0f6 0%,#e9e5f0 55%,#dcd5e9 100%);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;position:relative;overflow:hidden}
+.hero-copy{position:relative;z-index:2}
+.eyebrow,.wide-promo small{font-size:11px;letter-spacing:1.5px;color:#79669d;font-weight:bold}
+.hero-copy h1{font-size:clamp(30px,4vw,54px);line-height:1.45;margin:15px 0;color:#272333}
+.hero-copy h1 span{color:#6546a5}
+.hero-copy p{font-size:14px;line-height:2.2;color:#6c6878;max-width:470px}
+.hero-cta{display:inline-flex;align-items:center;gap:18px;margin-top:15px;background:#6546a5;color:white;padding:13px 23px;border-radius:7px;font-size:13px;box-shadow:0 8px 18px #6546a533}
+.hero-cta:hover{background:#503780}
+.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:27px;color:#777184;font-size:11px}
+.hero-product{height:290px;position:relative;display:flex;align-items:center;justify-content:center;z-index:1}
+.hero-product img{position:relative;z-index:2;width:min(78%,350px);height:260px;object-fit:contain;filter:drop-shadow(0 22px 20px #40345125)}
+.hero-product-placeholder{width:220px;height:220px;border-radius:50%;background:linear-gradient(145deg,#fff,#ded7eb);display:grid;place-items:center;color:#6546a5;font-size:110px;box-shadow:0 25px 45px #54436a20}
+.hero-product-caption{position:absolute;bottom:0;right:12%;z-index:3;background:#ffffffd9;padding:10px 16px;border-radius:8px;display:flex;flex-direction:column;gap:4px;box-shadow:0 5px 20px #32234412}
+.hero-product-caption small{color:#8b7aa9;font-size:10px}.hero-product-caption strong{font-size:12px}
+.hero-orbit{position:absolute;border:1px solid #fff9;border-radius:50%;width:330px;height:330px}
+.orbit-two{width:410px;height:410px;border-color:#ffffff65}
+.hero-decoration{position:absolute;left:3%;bottom:-23px;font-size:95px;font-weight:900;color:#ffffff38;letter-spacing:5px;pointer-events:none}
+.promo-grid{width:92%;max-width:1320px;margin:22px auto 38px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.promo-card{height:145px;border-radius:13px;padding:17px 15px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;transition:transform .2s,box-shadow .2s}
+.promo-card:hover{transform:translateY(-4px);box-shadow:0 12px 25px #28203916}
+.promo-kicker{font-size:10px;opacity:.8}.promo-card strong{font-size:15px;position:relative;z-index:1}.promo-link{font-size:10px;margin-top:9px;position:relative;z-index:1}
+.promo-art{position:absolute;left:8px;bottom:-16px;font-size:75px;font-weight:900;opacity:.17;transform:rotate(-12deg)}
+.promo-dark{background:#282630;color:white}.promo-yellow{background:#f5d95c;color:#302b20}.promo-red{background:#e84c5b;color:white}.promo-gray{background:#eeedf1;color:#34313c}.promo-green{background:#46c68a;color:#123e30}.promo-blue{background:#398bdc;color:white}
+.section{width:92%;max-width:1320px;margin:45px auto}
+.section-title h2{font-size:23px;color:#282433;margin:0}
+.section-title h2 span{color:#6546a5}
+.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:22px 0 32px}
+.cat{min-height:155px;border:1px solid #eeecf2;border-radius:13px;box-shadow:0 5px 18px #30213f08}
+.cat:hover,.cat.active{border-color:#b8a8d5;box-shadow:0 9px 22px #6546a51a}
+.cat-icon{width:65px;height:65px;border-radius:17px}
+.cat-icon svg{width:36px;height:36px}
+.wide-promo{width:92%;max-width:1320px;min-height:185px;margin:35px auto;border-radius:15px;padding:28px 5%;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;color:white}
+.wide-promo h2{font-size:25px;margin:10px 0}.wide-promo p{font-size:12px;line-height:2;opacity:.85}
+.wide-promo a{display:inline-block;background:#fff;color:#333;border-radius:5px;padding:9px 16px;font-size:11px;margin-top:8px}
+.red-promo{background:linear-gradient(105deg,#d93448,#f15b65)}
+.green-promo{background:linear-gradient(105deg,#2ab878,#49d494)}
+.wide-promo small{color:#fff;opacity:.8}
+.wide-promo-art{font-size:clamp(42px,8vw,88px);font-weight:900;letter-spacing:3px;color:#ffffff38;transform:rotate(-8deg);padding:20px}
+#products{scroll-margin-top:90px}
+.search{border:1px solid #e9e5ef;background:#faf9fc;border-radius:22px}
+.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-top:20px}
+.product{border:1px solid #efedf2;box-shadow:0 5px 20px #30213f08;border-radius:13px;padding:13px}
+.product:hover{box-shadow:0 12px 28px #30213f12}
+.product-image{height:205px;background:#faf9fc}
+.product h3{font-size:14px}
+.price{color:#6546a5}
+.product button{background:#6546a5;border-radius:7px}
+.product button:hover{background:#4e377c}
+.guide-section{margin-top:65px}
+.text-link{font-size:12px;color:#6546a5}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:20px}
+.guide-card{border:1px solid #efedf2;border-radius:13px;padding:16px;background:#fff}
+.guide-visual{height:105px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:43px;font-weight:900;color:#ffffffaa}
+.guide-violet{background:linear-gradient(135deg,#6e52a5,#b6a4d6)}.guide-peach{background:linear-gradient(135deg,#e8a58e,#f2d3c5)}.guide-mint{background:linear-gradient(135deg,#60b99a,#b2e1d0)}
+.guide-card h3{font-size:14px;margin:13px 0 6px}.guide-card p{font-size:11px;line-height:2;color:#777}
+.about-box{background:#f4f1f8;color:#4c4658;border-right:4px solid #6546a5}
+.about-box h2,.about-box h3{color:#6546a5}
+.about-highlight{background:#6546a5}
+.feature{border:1px solid #efedf2;box-shadow:0 4px 15px #30213f08}
+footer{background:#25222e;color:#d9d4e2}
+footer strong,footer a{color:#c2afe7}
+.chat-launcher{background:#6546a5}.chat-launcher:hover{background:#503780}
+.chat-header{background:#292532}.chat-header strong{color:#c7b5e9}
+.chat-option{border-color:#a995cb;color:#6546a5}.chat-option:hover{background:#6546a5}
+.checkout-btn,.submit-order{background:#6546a5}
+@media(max-width:1050px){
+ .site-header{grid-template-columns:auto 1fr;gap:12px}.main-nav{grid-column:1/-1;grid-row:2;order:3}.header-actions{justify-self:end}
+ .promo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .site-header{position:relative;padding:12px 4%;grid-template-columns:auto 1fr;gap:10px}
+ .logo{font-size:25px}.main-nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:15px;padding:4px 0}
+ .main-nav a{font-size:11px}.header-actions{gap:6px}.header-search{width:38px;padding:0 9px;border:0;background:#f3f1f7}.header-search input{width:0;display:none}.header-search:focus-within{width:155px}.header-search:focus-within input{display:block}
+ .cart{padding:9px 10px;gap:4px}.cart-label{display:none}.cart-symbol{font-size:14px}
+ .store-hero{width:94%;margin:15px auto 18px;min-height:310px;padding:25px 22px;grid-template-columns:1fr .72fr;border-radius:17px}
+ .hero-copy h1{font-size:26px}.hero-copy p{font-size:11px;line-height:2}.eyebrow{font-size:8px}.hero-cta{font-size:11px;padding:11px 14px}
+ .hero-points{font-size:9px;gap:8px;margin-top:17px}.hero-product{height:200px}.hero-product img{height:175px;width:100%}.hero-product-placeholder{width:125px;height:125px;font-size:65px}.hero-orbit{width:180px;height:180px}.orbit-two{width:220px;height:220px}.hero-product-caption{right:0;bottom:-5px;padding:7px 9px}.hero-product-caption strong{font-size:9px}.hero-decoration{font-size:48px;bottom:-8px}
+ .promo-grid{width:94%;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px auto 27px}.promo-card{height:118px;padding:12px}.promo-card strong{font-size:13px}.promo-art{font-size:57px}
+ .section{width:92%;margin:32px auto}.section-title h2{font-size:19px}.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat{min-height:140px}
+ .wide-promo{width:94%;min-height:150px;padding:20px 5%;margin:25px auto}.wide-promo h2{font-size:18px}.wide-promo p{font-size:10px;max-width:230px}.wide-promo-art{font-size:38px;padding:5px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{padding:9px}.product-image{height:140px}
+ .guide-grid{grid-template-columns:1fr;gap:10px}.guide-card{display:grid;grid-template-columns:90px 1fr;column-gap:12px;align-items:center}.guide-visual{height:85px;grid-row:span 2}.guide-card h3{margin:0}.guide-card p{margin:4px 0}
+ .about-box{padding:20px;font-size:12px}
+}
+@media(max-width:380px){.store-hero{grid-template-columns:1fr}.hero-product{display:none}.hero-copy h1{font-size:25px}.main-nav{gap:10px}.main-nav a{font-size:10px}}
+
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="logo">ALVIKO</div>
- <nav>
-  <a href="/">صفحه اصلی</a>
+<header class="site-header">
+ <a class="logo" href="/" aria-label="ALVIKO صفحه اصلی">ALVIKO<span>.</span></a>
+ <nav class="main-nav">
+  <a href="/">خانه</a>
+  <a href="#categories">دسته‌بندی‌ها</a>
   <a href="#products">محصولات</a>
-  <a href="#categories">دسته‌بندی</a>
   <a href="#about">درباره ما</a>
   <a href="/track-order">پیگیری سفارش</a>
  </nav>
- <button class="cart" onclick="openCart()">🛒 سبد خرید: <span id="cartCount">۰</span></button>
+ <div class="header-actions">
+  <label class="header-search"><span aria-hidden="true">⌕</span><input id="headerSearch" type="search" placeholder="جستجوی محصولات..." oninput="syncSearch(this.value)" aria-label="جستجوی محصولات"></label>
+  <button class="cart" onclick="openCart()" aria-label="باز کردن سبد خرید"><span class="cart-symbol">🛒</span><span class="cart-label">سبد خرید</span><b id="cartCount">۰</b></button>
+ </div>
 </header>
 
-<section class="hero">
- <div>
-  <h1>دنیای فناوری با <span>ALVIKO</span></h1>
-  <p>جدیدترین محصولات دیجیتال، لوازم خانگی و تجهیزات هوشمند<br>انتخاب هوشمندانه، خرید آسان</p>
-  <a href="#products" class="cta">مشاهده محصولات</a>
+<main>
+<section class="store-hero">
+ <div class="hero-copy">
+  <span class="eyebrow">ALVIKO STORE · انتخاب هوشمندانه</span>
+  <h1>تجربه‌ای تازه از<br><span>خرید هوشمند</span></h1>
+  <p>محصولات دیجیتال، لوازم خانگی و ابزارهای کاربردی را با خیال راحت در ALVIKO پیدا کنید.</p>
+  <a href="#products" class="hero-cta">مشاهده محصولات <span>←</span></a>
+  <div class="hero-points"><span>✦ تنوع محصولات</span><span>✦ خرید آسان</span><span>✦ پشتیبانی</span></div>
  </div>
- <div class="hero-icon">📱</div>
+ <div class="hero-product" id="heroProduct">
+  <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+  <div class="hero-product-placeholder">✧</div>
+  <div class="hero-product-caption"><small>منتخب فروشگاه</small><strong>محصولات منتخب ALVIKO</strong></div>
+ </div>
+ <div class="hero-decoration">ALVIKO</div>
 </section>
 
-<section class="hero-banner">
- <img src="/images/alviko-hero-banner.png" alt="بنر فروشگاه اینترنتی ALVIKO">
+<section class="promo-grid" aria-label="دسته‌بندی‌های پیشنهادی">
+ <a class="promo-card promo-dark" href="#categories" onclick="selectCategory('headphones')"><span class="promo-kicker">صدای باکیفیت</span><strong>هدفون و هندزفری</strong><span class="promo-link">مشاهده محصولات ←</span><span class="promo-art">♫</span></a>
+ <a class="promo-card promo-yellow" href="#categories" onclick="selectCategory('watch')"><span class="promo-kicker">همراه هوشمند</span><strong>ساعت و گجت</strong><span class="promo-link">مشاهده محصولات ←</span><span class="promo-art">◷</span></a>
+ <a class="promo-card promo-red" href="#categories" onclick="selectCategory('beauty_health')"><span class="promo-kicker">مراقبت روزانه</span><strong>زیبایی و سلامت</strong><span class="promo-link">مشاهده محصولات ←</span><span class="promo-art">✧</span></a>
+ <a class="promo-card promo-gray" href="#categories" onclick="selectCategory('home_appliance')"><span class="promo-kicker">برای خانه شما</span><strong>لوازم خانگی</strong><span class="promo-link">مشاهده محصولات ←</span><span class="promo-art">⌂</span></a>
+ <a class="promo-card promo-green" href="#categories" onclick="selectCategory('powerbank')"><span class="promo-kicker">همیشه پرانرژی</span><strong>پاوربانک</strong><span class="promo-link">مشاهده محصولات ←</span><span class="promo-art">ϟ</span></a>
+ <a class="promo-card promo-blue" href="#categories" onclick="selectCategory('speaker')"><span class="promo-kicker">موسیقی همراه</span><strong>اسپیکر</strong><span class="promo-link">مشاهده محصولات ←</span><span class="promo-art">◖))</span></a>
+</section>
+
+<section class="wide-promo red-promo">
+ <div><small>پیشنهادهای فروشگاه</small><h2>انتخابی تازه، تجربه‌ای بهتر</h2><p>محصول موردنظرت را در میان دسته‌بندی‌های ALVIKO پیدا کن.</p><a href="#products">رفتن به محصولات ←</a></div>
+ <div class="wide-promo-art">ALVIKO</div>
 </section>
 
 <section class="section" id="categories">
@@ -207,6 +332,11 @@ footer a{color:#ff7900;font-weight:bold}
  </div>
 </section>
 
+<section class="wide-promo green-promo">
+ <div><small>دنیای لوازم کاربردی</small><h2>هرآنچه نیاز داری، یک‌جا</h2><p>دسته‌بندی‌ها را ببین و محصول مناسب خودت را انتخاب کن.</p><a href="#categories">مشاهده دسته‌بندی‌ها ←</a></div>
+ <div class="wide-promo-art">SMART<br>CHOICE</div>
+</section>
+
 <section class="section" id="products">
  <div class="section-title">
   <h2>محصولات <span>فروشگاه</span></h2>
@@ -214,6 +344,15 @@ footer a{color:#ff7900;font-weight:bold}
  </div>
  <br>
  <div class="products" id="productList"><div class="empty">در حال دریافت محصولات...</div></div>
+</section>
+
+<section class="section guide-section" id="guides">
+ <div class="section-title"><h2>راهنمای <span>خرید هوشمند</span></h2><a class="text-link" href="#products">مشاهده محصولات ←</a></div>
+ <div class="guide-grid">
+  <article class="guide-card"><div class="guide-visual guide-violet">01</div><h3>انتخاب متناسب با نیاز</h3><p>پیش از خرید، کاربرد و ویژگی‌های موردنیاز خود را مشخص کنید تا انتخاب دقیق‌تری داشته باشید.</p></article>
+  <article class="guide-card"><div class="guide-visual guide-peach">02</div><h3>بررسی مشخصات محصول</h3><p>توضیحات، رنگ‌بندی و اطلاعات هر محصول را در صفحه فروشگاه بررسی کنید.</p></article>
+  <article class="guide-card"><div class="guide-visual guide-mint">03</div><h3>ثبت سفارش آسان</h3><p>محصول را به سبد خرید اضافه کنید و اطلاعات تحویل را برای ثبت سفارش وارد کنید.</p></article>
+ </div>
 </section>
 
 <section class="section" id="about">
@@ -240,6 +379,7 @@ footer a{color:#ff7900;font-weight:bold}
  </div>
 </section>
 
+</main>
 <footer>
  <strong>ALVIKO</strong><br>
  فروشگاه اینترنتی محصولات دیجیتال، لوازم خانگی و تجهیزات هوشمند
@@ -475,6 +615,32 @@ function sendChat(){
 }
 
 /* دریافت محصولات از سرور */
+function syncSearch(value){
+ const mainSearch=document.getElementById("search");
+ if(mainSearch)mainSearch.value=value;
+ renderProducts();
+}
+
+function selectCategory(category){
+ const buttons=[...document.querySelectorAll(".cat")];
+ const target=buttons.find(button=>{
+  const handler=button.getAttribute("onclick")||"";
+  return handler.includes("'"+category+"'");
+ });
+ if(target)filterProducts(category,target);
+}
+
+function renderHeroProduct(){
+ const box=document.getElementById("heroProduct");
+ if(!box)return;
+ const product=products.find(item=>item.image_url);
+ if(!product){
+  box.innerHTML='<div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-product-placeholder">✧</div><div class="hero-product-caption"><small>منتخب فروشگاه</small><strong>محصولات منتخب ALVIKO</strong></div>';
+  return;
+ }
+ box.innerHTML='<div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><img src="'+escapeHTML(product.image_url)+'" alt="'+escapeHTML(product.name)+'"><div class="hero-product-caption"><small>منتخب فروشگاه</small><strong>'+escapeHTML(product.name)+'</strong></div>';
+}
+
 async function loadProducts(){
  const productList=document.getElementById("productList");
  productList.innerHTML='<div class="empty">در حال دریافت محصولات...</div>';
@@ -485,6 +651,7 @@ async function loadProducts(){
   if(!result.success||!Array.isArray(result.products))throw new Error("اطلاعات نامعتبر");
 
   products=result.products;
+  renderHeroProduct();
 
   /* حذف محصولات ناموجود یا حذف‌شده از سبد و محدود کردن تعداد */
   cart=cart.map(item=>{
