@@ -13,6 +13,11 @@ header{background:#151515;color:white;padding:20px;display:flex;justify-content:
 .logo{font-size:22px;font-weight:bold}
 .logo span{color:#ff7900}
 header button{background:#ff7900;color:#111;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.image-upload{display:flex;flex-direction:column;gap:8px;min-width:0}
+.image-upload label{font-size:13px;font-weight:bold}
+.image-upload input[type=file]{background:#fff}
+.image-preview-wrap{display:flex;align-items:center;gap:12px;min-height:76px;padding:9px;border:1px dashed #ccc;border-radius:8px;color:#777;font-size:12px}
+.image-preview-wrap img{width:76px;height:76px;object-fit:cover;border-radius:7px;background:#eee}
 .container{max-width:1100px;margin:25px auto;padding:15px}
 .panel{background:white;padding:22px;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 12px #0000000c}
 h2{font-size:19px;margin-top:0}
@@ -78,7 +83,7 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
 <body>
 
 <header>
-  <div class="logo">ZINO <span>TECH</span> | مدیریت</div>
+  <div class="logo">ALVI<span>KO</span> | مدیریت</div>
   <button id="logoutBtn">خروج از مدیریت</button>
 </header>
 
@@ -101,7 +106,15 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
   <option value="هدفون و هندزفری">هدفون و هندزفری</option>
 </select>
       <input id="stock" type="number" min="0" placeholder="تعداد موجودی">
-      <input id="image" placeholder="آدرس تصویر محصول">
+      <div class="image-upload">
+        <label for="imageFile">تصویر محصول</label>
+        <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+        <input id="image" type="hidden" value="">
+        <div class="image-preview-wrap">
+          <img id="imagePreview" alt="پیش‌نمایش تصویر محصول" hidden>
+          <span id="imagePreviewText">هنوز تصویری انتخاب نشده است.</span>
+        </div>
+      </div>
       <input id="colors" placeholder="رنگ‌ها (مثلاً مشکی، سفید)">
       <textarea id="description" placeholder="توضیحات محصول"></textarea>
     </div>
@@ -227,6 +240,55 @@ function renderProducts() {
   `).join("");
 }
 
+// پیش‌نمایش و آپلود تصویر محصول
+$("imageFile").addEventListener("change", async () => {
+  const file = $("imageFile").files[0];
+  if (!file) return;
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+  if (!allowedTypes.includes(file.type)) {
+    $("formMessage").textContent = "فرمت تصویر باید JPG، PNG، WEBP یا GIF باشد.";
+    $("imageFile").value = "";
+    return;
+  }
+
+  if (file.size > 4 * 1024 * 1024) {
+    $("formMessage").textContent = "حجم تصویر نباید بیشتر از ۴ مگابایت باشد.";
+    $("imageFile").value = "";
+    return;
+  }
+
+  $("formMessage").textContent = "در حال آپلود تصویر...";
+  $("imageFile").disabled = true;
+
+  try {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch("/api/upload", {
+      method: "POST",
+      credentials: "same-origin",
+      body: formData
+    });
+
+    const result = await response.json();
+    if (!response.ok || !result.success || !result.image_url) {
+      throw new Error(result.error || "آپلود تصویر ناموفق بود");
+    }
+
+    $("image").value = result.image_url;
+    $("imagePreview").src = result.image_url;
+    $("imagePreview").hidden = false;
+    $("imagePreviewText").textContent = "تصویر با موفقیت آپلود شد.";
+    $("formMessage").textContent = "تصویر آماده ثبت محصول است.";
+  } catch (error) {
+    $("formMessage").textContent = error.message;
+    $("imageFile").value = "";
+  } finally {
+    $("imageFile").disabled = false;
+  }
+});
+
 // افزودن و ویرایش محصول
 $("productForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -296,6 +358,16 @@ $("products").addEventListener("click", async event => {
     $("category").value = p.category || "";
     $("stock").value = p.stock || 0;
     $("image").value = p.image_url || "";
+    $("imageFile").value = "";
+    if (p.image_url) {
+      $("imagePreview").src = p.image_url;
+      $("imagePreview").hidden = false;
+      $("imagePreviewText").textContent = "تصویر فعلی محصول";
+    } else {
+      $("imagePreview").removeAttribute("src");
+      $("imagePreview").hidden = true;
+      $("imagePreviewText").textContent = "هنوز تصویری انتخاب نشده است.";
+    }
     $("colors").value = p.colors || "";
     $("description").value = p.description || "";
 
@@ -341,6 +413,10 @@ $("products").addEventListener("click", async event => {
 
 function resetForm() {
   $("productForm").reset();
+  $("image").value = "";
+  $("imagePreview").removeAttribute("src");
+  $("imagePreview").hidden = true;
+  $("imagePreviewText").textContent = "هنوز تصویری انتخاب نشده است.";
   editingId = null;
   $("formTitle").textContent = "افزودن محصول جدید";
   $("saveBtn").textContent = "ثبت محصول";
