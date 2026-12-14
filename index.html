@@ -291,7 +291,7 @@ footer strong,footer a{color:#c2afe7}
  <div class="hero-decoration">ALVIKO</div>
 </section>
 
-<section class="promo-grid" aria-label="دسته‌بندی‌های پیشنهادی">
+<section class="promo-grid" id="categories" aria-label="دسته‌بندی‌های پیشنهادی">
  <a class="promo-card promo-dark" href="#categories" onclick="selectCategory('headphones')"><span class="promo-kicker">صدای باکیفیت</span><strong>هدفون و هندزفری</strong><span class="promo-link">مشاهده محصولات ←</span><span class="promo-art">♫</span></a>
  <a class="promo-card promo-yellow" href="#categories" onclick="selectCategory('watch')"><span class="promo-kicker">همراه هوشمند</span><strong>ساعت و گجت</strong><span class="promo-link">مشاهده محصولات ←</span><span class="promo-art">◷</span></a>
  <a class="promo-card promo-red" href="#categories" onclick="selectCategory('beauty_health')"><span class="promo-kicker">مراقبت روزانه</span><strong>زیبایی و سلامت</strong><span class="promo-link">مشاهده محصولات ←</span><span class="promo-art">✧</span></a>
@@ -303,33 +303,6 @@ footer strong,footer a{color:#c2afe7}
 <section class="wide-promo red-promo">
  <div><small>پیشنهادهای فروشگاه</small><h2>انتخابی تازه، تجربه‌ای بهتر</h2><p>محصول موردنظرت را در میان دسته‌بندی‌های ALVIKO پیدا کن.</p><a href="#products">رفتن به محصولات ←</a></div>
  <div class="wide-promo-art">ALVIKO</div>
-</section>
-
-<section class="section" id="categories">
- <div class="section-title"><h2>دسته‌بندی <span>محصولات</span></h2></div>
- <div class="categories">
-  <button class="cat active" onclick="filterProducts('all',this)">
-   <span class="cat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="3"/><rect x="28" y="7" width="13" height="13" rx="3"/><rect x="7" y="28" width="13" height="13" rx="3"/><rect x="28" y="28" width="13" height="13" rx="3"/></svg></span><span>همه محصولات</span>
-  </button>
-  <button class="cat" onclick="filterProducts('home_appliance',this)">
-   <span class="cat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 22 24 7l19 15"/><path d="M10 20v21h28V20M19 41V27h10v14"/><path d="M32 25h2"/></svg></span><span>لوازم خانگی</span>
-  </button>
-  <button class="cat" onclick="filterProducts('beauty_health',this)">
-   <span class="cat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40s-15-9-15-21a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 12-15 21-15 21Z"/><path d="M24 18v13M17.5 24.5h13"/></svg></span><span>زیبایی و سلامت</span>
-  </button>
-  <button class="cat" onclick="filterProducts('speaker',this)">
-   <span class="cat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="5" width="22" height="38" rx="5"/><circle cx="24" cy="18" r="5"/><circle cx="24" cy="32" r="7"/><path d="M22 10h4"/></svg></span><span>اسپیکر</span>
-  </button>
-  <button class="cat" onclick="filterProducts('watch',this)">
-   <span class="cat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="13" width="22" height="22" rx="6"/><path d="m18 13 2-7h8l2 7m-12 22 2 7h8l2-7"/><path d="M24 18v7l5 3"/></svg></span><span>ساعت</span>
-  </button>
-  <button class="cat" onclick="filterProducts('powerbank',this)">
-   <span class="cat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="13" width="30" height="26" rx="5"/><path d="M19 13V8h10v5M27 18l-8 10h6l-3 7 9-12h-6l2-5Z"/></svg></span><span>پاوربانک</span>
-  </button>
-  <button class="cat" onclick="filterProducts('headphones',this)">
-   <span class="cat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25v-4a17 17 0 0 1 34 0v4"/><rect x="6" y="23" width="9" height="16" rx="4"/><rect x="33" y="23" width="9" height="16" rx="4"/><path d="M42 34c0 5-4 8-10 8h-3"/></svg></span><span>هدفون و هندزفری</span>
-  </button>
- </div>
 </section>
 
 <section class="wide-promo green-promo">
@@ -622,12 +595,10 @@ function syncSearch(value){
 }
 
 function selectCategory(category){
- const buttons=[...document.querySelectorAll(".cat")];
- const target=buttons.find(button=>{
-  const handler=button.getAttribute("onclick")||"";
-  return handler.includes("'"+category+"'");
- });
- if(target)filterProducts(category,target);
+ activeCategory=category;
+ renderProducts();
+ const productsSection=document.getElementById("products");
+ if(productsSection)productsSection.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function renderHeroProduct(){
