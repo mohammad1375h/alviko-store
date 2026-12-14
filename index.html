@@ -143,6 +143,7 @@ footer a{color:#ff7900;font-weight:bold}
  .product button{font-size:12px;padding:11px 5px}
  .features{grid-template-columns:1fr}
  .search{width:100%}
+ .product-search-row{margin-bottom:14px}
  .cart-item img{width:55px;height:55px}
  .cart-info h3{font-size:12px}
  .remove-btn{font-size:11px;padding:7px}
@@ -187,6 +188,9 @@ body{background:#fff;color:var(--ink);overflow-x:hidden}
 .promo-grid{width:92%;max-width:1320px;margin:22px auto 38px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
 .promo-card{height:145px;border-radius:13px;padding:17px 15px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;transition:transform .2s,box-shadow .2s}
 .promo-card:hover{transform:translateY(-4px);box-shadow:0 12px 25px #28203916}
+.promo-card.active{outline:3px solid #6546a5;outline-offset:3px;box-shadow:0 10px 24px #6546a533;transform:translateY(-3px)}
+.product-search-row{display:flex;justify-content:flex-start;margin:0 0 18px}
+.product-search-row .search{width:260px;max-width:100%}
 .promo-kicker{font-size:10px;opacity:.8}.promo-card strong{font-size:15px;position:relative;z-index:1}.promo-link{font-size:10px;margin-top:9px;position:relative;z-index:1}
 .promo-art{position:absolute;left:8px;bottom:-16px;font-size:75px;font-weight:900;opacity:.17;transform:rotate(-12deg)}
 .promo-dark{background:#282630;color:white}.promo-yellow{background:#f5d95c;color:#302b20}.promo-red{background:#e84c5b;color:white}.promo-gray{background:#eeedf1;color:#34313c}.promo-green{background:#46c68a;color:#123e30}.promo-blue{background:#398bdc;color:white}
@@ -287,11 +291,9 @@ footer strong,footer a{color:#c2afe7}
 </section>
 
 <section class="section" id="products">
- <div class="section-title">
-  <h2>محصولات <span>فروشگاه</span></h2>
+ <div class="product-search-row">
   <input id="search" class="search" placeholder="جستجوی محصول..." oninput="renderProducts()">
  </div>
- <br>
  <div class="products" id="productList"><div class="empty">در حال دریافت محصولات...</div></div>
 </section>
 
@@ -572,6 +574,9 @@ function syncSearch(value){
 
 function selectCategory(category){
  activeCategory=category;
+ document.querySelectorAll(".promo-card").forEach(card=>card.classList.remove("active"));
+ const selectedCard=document.querySelector('.promo-card[onclick="selectCategory(\''+category+'\')"]');
+ if(selectedCard)selectedCard.classList.add("active");
  renderProducts();
  const productsSection=document.getElementById("products");
  if(productsSection)productsSection.scrollIntoView({behavior:"smooth",block:"start"});
