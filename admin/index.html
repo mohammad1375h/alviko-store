@@ -1,140 +1,185 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10072f">
 <title>ورود مدیریت | ALVIKO</title>
 
 <style>
-
-let products = [];
-let activeCategory = "all";
-let cart = JSON.parse(localStorage.getItem("zinoCart") || "[]");
-
-function formatPrice(n) {
-  return Number(n || 0).toLocaleString("fa-IR") + " تومان";
+*{box-sizing:border-box}
+:root{
+  --bg:#10072f;
+  --glass:rgba(225,218,255,.38);
+  --line:rgba(255,255,255,.52);
+  --text:#fff;
+  --muted:rgba(255,255,255,.78);
 }
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[char];
-  });
+html,body{min-height:100%;margin:0}
+body{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding:28px 18px;
+  color:var(--text);
+  font-family:Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 50% 48%,rgba(79,35,145,.25),transparent 42%),
+    var(--bg);
 }
-
-async function loadProducts() {
-  const productList = document.getElementById("productList");
-  productList.innerHTML = '<div class="empty">در حال دریافت محصولات...</div>';
-
-  try {
-    const response = await fetch("/api/products", {
-      method: "GET",
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("خطا در دریافت محصولات");
-    }
-
-    const result = await response.json();
-
-    if (!result.success || !Array.isArray(result.products)) {
-      throw new Error("پاسخ سرور معتبر نیست");
-    }
-
-    products = result.products;
-    renderProducts();
-
-  } catch (error) {
-    console.error(error);
-    productList.innerHTML =
-      '<div class="empty">دریافت محصولات با مشکل مواجه شد. لطفاً صفحه را دوباره بارگذاری کنید.</div>';
-  }
+.orb{
+  position:fixed;
+  border-radius:50%;
+  pointer-events:none;
+  filter:blur(.2px);
+  z-index:0;
+  animation:float 8s ease-in-out infinite;
 }
-
-function renderProducts() {
-  const q = document.getElementById("search").value.trim().toLowerCase();
-
-  const list = products.filter(p =>
-    (activeCategory === "all" || p.category === activeCategory) &&
-    String(p.name || "").toLowerCase().includes(q)
-  );
-
-  document.getElementById("productList").innerHTML = list.length
-    ? list.map(p => {
-        const image = p.image_url
-          ? `<img src="${escapeHTML(p.image_url)}"
-                  alt="${escapeHTML(p.name)}"
-                  loading="lazy"
-                  onerror="this.parentElement.innerHTML='📦'">`
-          : "📦";
-
-        const stock = Number(p.stock || 0);
-        const button = stock > 0
-          ? `<button onclick="addCart(${Number(p.id)})">افزودن به سبد خرید</button>`
-          : `<button disabled style="opacity:.5;cursor:not-allowed">ناموجود</button>`;
-
-        return `
-          <div class="product">
-            <div class="product-image">${image}</div>
-            <h3>${escapeHTML(p.name)}</h3>
-            <div class="price">${formatPrice(p.price)}</div>
-            ${p.colors ? `<div style="font-size:13px;color:#777;margin-bottom:12px">رنگ‌ها: ${escapeHTML(p.colors)}</div>` : ""}
-            ${button}
-          </div>
-        `;
-      }).join("")
-    : '<div class="empty">محصولی پیدا نشد.</div>';
+.orb-one{
+  width:310px;height:310px;top:6%;left:8%;
+  background:radial-gradient(circle at 38% 35%,#e8a7ff 0%,#b64bd0 34%,#69227f 68%,#32104d 100%);
+  opacity:.9;
 }
-
-function filterProducts(cat, btn) {
-  activeCategory = cat;
-
-  document.querySelectorAll(".cat").forEach(b =>
-    b.classList.remove("active")
-  );
-
-  btn.classList.add("active");
-  renderProducts();
+.orb-two{
+  width:255px;height:255px;bottom:2%;right:8%;
+  background:radial-gradient(circle at 35% 30%,#fff0c8 0%,#ffc85b 28%,#d58b08 62%,#784600 100%);
+  animation-delay:-3s;
 }
-
-function addCart(id) {
-  const product = products.find(p => Number(p.id) === Number(id));
-
-  if (!product) return;
-
-  if (Number(product.stock || 0) <= 0) {
-    alert("این محصول موجود نیست.");
-    return;
-  }
-
-  cart.push(id);
-  localStorage.setItem("zinoCart", JSON.stringify(cart));
-  updateCart();
-
-  alert("محصول به سبد خرید اضافه شد.");
+.orb-three{
+  width:82px;height:82px;left:6%;top:42%;
+  background:radial-gradient(circle at 35% 30%,#fff5bd,#ffb51d 52%,#d97700);
+  animation-delay:-1.5s;
 }
-
-function updateCart() {
-  document.getElementById("cartCount").textContent =
-    cart.length.toLocaleString("fa-IR");
+.orb-four{
+  width:58px;height:58px;right:7%;top:65%;
+  background:radial-gradient(circle at 35% 30%,#f3aaff,#a62ec4 58%,#55106c);
+  animation-delay:-5s;
 }
-
-loadProducts();
-updateCart();
-
+@keyframes float{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-18px) scale(1.035)}
+}
+.login-box{
+  position:relative;
+  z-index:1;
+  width:min(100%,475px);
+  min-height:590px;
+  padding:58px 40px 38px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border:1px solid rgba(255,255,255,.38);
+  border-radius:34px;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(22px);
+  backdrop-filter:blur(22px);
+  box-shadow:0 22px 65px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.logo{
+  font-size:38px;
+  line-height:1.2;
+  font-weight:900;
+  letter-spacing:3px;
+  text-align:center;
+  text-shadow:0 3px 18px rgba(255,255,255,.22);
+}
+.subtitle{
+  margin:10px 0 38px;
+  text-align:center;
+  color:var(--muted);
+  font-size:15px;
+}
+.welcome{
+  margin:0 0 9px;
+  font-size:26px;
+  font-weight:800;
+  text-align:right;
+}
+.hint{
+  margin:0 0 25px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+#password{
+  width:100%;
+  height:58px;
+  padding:0 18px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  outline:none;
+  color:#fff;
+  background:rgba(255,255,255,.08);
+  font:16px Tahoma,Arial,sans-serif;
+  transition:.2s;
+}
+#password::placeholder{color:rgba(255,255,255,.65)}
+#password:focus{
+  border-color:#fff;
+  box-shadow:0 0 0 3px rgba(255,255,255,.12);
+  background:rgba(255,255,255,.13);
+}
+#loginButton{
+  width:100%;
+  min-height:54px;
+  margin-top:24px;
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:12px;
+  color:#fff;
+  font: bold 17px Tahoma,Arial,sans-serif;
+  cursor:pointer;
+  background:linear-gradient(100deg,#ff9d19 0%,#e46b83 52%,#b42bd0 100%);
+  box-shadow:0 8px 24px rgba(170,54,186,.24);
+  transition:transform .2s,filter .2s;
+}
+#loginButton:hover{filter:brightness(1.08);transform:translateY(-2px)}
+#loginButton:disabled{opacity:.65;cursor:wait;transform:none}
+.message{
+  min-height:28px;
+  margin-top:15px;
+  text-align:center;
+  font-size:13px;
+  line-height:1.8;
+  color:#ffe0e0;
+}
+.back{
+  display:block;
+  width:max-content;
+  max-width:100%;
+  margin:22px auto 0;
+  color:rgba(255,255,255,.82);
+  font-size:14px;
+  text-decoration:none;
+}
+.back:hover{color:#fff;text-decoration:underline}
+@media(max-width:520px){
+  body{padding:18px}
+  .login-box{min-height:560px;padding:48px 25px 32px;border-radius:28px}
+  .orb-one{width:220px;height:220px;top:4%;left:-8%}
+  .orb-two{width:190px;height:190px;right:-8%;bottom:3%}
+  .orb-three{width:58px;height:58px;left:2%}
+  .orb-four{width:44px;height:44px;right:3%}
+  .logo{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 
 <body>
-<div class="login-box">
-<div class="logo">ALVIKO</div>  <div class="subtitle">پنل مدیریت فروشگاه</div>
+<div class="orb orb-one" aria-hidden="true"></div>
+<div class="orb orb-two" aria-hidden="true"></div>
+<div class="orb orb-three" aria-hidden="true"></div>
+<div class="orb orb-four" aria-hidden="true"></div>
+
+<main class="login-box">
+  <div class="logo">ALVIKO</div>
+  <div class="subtitle">پنل مدیریت فروشگاه</div>
+
+  <h1 class="welcome">ورود مدیر</h1>
+  <p class="hint">برای دسترسی به بخش مدیریت، رمز عبور خود را وارد کنید.</p>
 
   <form id="loginForm">
     <input
@@ -143,15 +188,14 @@ updateCart();
       placeholder="رمز عبور مدیریت"
       autocomplete="current-password"
       required
+      autofocus
     >
-    <button type="submit" id="loginButton">
-      ورود به پنل مدیریت
-    </button>
+    <button type="submit" id="loginButton">ورود به پنل مدیریت</button>
   </form>
 
-  <div class="message" id="message"></div>
+  <div class="message" id="message" role="status" aria-live="polite"></div>
   <a class="back" href="/">بازگشت به فروشگاه</a>
-</div>
+</main>
 
 <script>
 const form = document.getElementById("loginForm");
@@ -162,9 +206,16 @@ const button = document.getElementById("loginButton");
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
+  if (!password.value) {
+    message.style.color = "#ffe0e0";
+    message.textContent = "لطفاً رمز عبور مدیریت را وارد کنید.";
+    password.focus();
+    return;
+  }
+
   button.disabled = true;
   button.textContent = "در حال بررسی...";
-  message.style.color = "#aaa";
+  message.style.color = "rgba(255,255,255,.85)";
   message.textContent = "لطفاً صبر کنید";
 
   try {
@@ -197,10 +248,10 @@ form.addEventListener("submit", async function(event) {
       throw new Error("نشست ورود تأیید نشد");
     }
 
-   location.replace("/admin/dashboard.html");
+    location.replace("/admin/dashboard.html");
 
   } catch (error) {
-    message.style.color = "#ff7777";
+    message.style.color = "#ffe0e0";
     message.textContent = error.message || "خطا در ارتباط با سرور";
   } finally {
     button.disabled = false;
