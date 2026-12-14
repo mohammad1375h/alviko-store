@@ -1,4 +1,4 @@
-
+// ALVIKO Product Image Upload System
 const encoder = new TextEncoder();
 
 function json(data, status = 200) {
