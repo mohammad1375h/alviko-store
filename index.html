@@ -257,6 +257,42 @@ footer strong,footer a{color:#c2afe7}
 }
 @media(max-width:380px){.store-hero{grid-template-columns:1fr}.hero-product{display:none}.hero-copy h1{font-size:25px}.main-nav{gap:10px}.main-nav a{font-size:10px}}
 
+
+/* نمایش ویدیوی آپارات در کارت محصول */
+.product-video{
+ margin-top:10px;
+ overflow:hidden;
+ border:1px solid #efedf2;
+ border-radius:10px;
+ background:#171717;
+ scroll-margin-top:110px;
+}
+.product-video-title{
+ padding:9px 11px;
+ color:#fff;
+ background:#292532;
+ font-size:12px;
+ font-weight:bold;
+}
+.product-video iframe{
+ display:block;
+ width:100%;
+ aspect-ratio:16/9;
+ height:auto;
+ border:0;
+ background:#111;
+}
+.video-description-link{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ margin-top:9px;
+ color:#6546a5;
+ font-size:12px;
+ font-weight:bold;
+}
+.video-description-link:hover{color:#4e377c;text-decoration:underline}
+
 </style>
 </head>
 
@@ -615,6 +651,43 @@ async function loadProducts(){
  }
 }
 
+/* تبدیل امن لینک عمومی آپارات به آدرس پخش‌کننده */
+function getAparatEmbedUrl(value){
+ try{
+  const url=new URL(String(value||"").trim());
+  const host=url.hostname.toLowerCase();
+
+  /* فقط دامنه اصلی آپارات و زیردامنه‌های آن پذیرفته می‌شوند */
+  const trustedHost=host==="aparat.com"||host.endsWith(".aparat.com");
+  if(url.protocol!=="https:"||!trustedHost||url.port||url.username||url.password){
+   return "";
+  }
+
+  const parts=url.pathname.split("/").filter(Boolean);
+  let videoId="";
+
+  /* لینک معمول آپارات: https://www.aparat.com/v/VIDEO_ID */
+  if(parts.length>=2&&parts[0].toLowerCase()==="v"){
+   videoId=parts[1];
+  }
+  /* لینک embed آپارات که ممکن است مستقیماً در پنل وارد شود */
+  else if(
+   parts.length>=5&&
+   parts[0].toLowerCase()==="video"&&
+   parts[1].toLowerCase()==="video"&&
+   parts[2].toLowerCase()==="embed"&&
+   parts[3].toLowerCase()==="videohash"
+  ){
+   videoId=parts[4];
+  }
+
+  if(!/^[A-Za-z0-9_-]{1,100}$/.test(videoId))return "";
+  return "https://www.aparat.com/video/video/embed/videohash/"+encodeURIComponent(videoId);
+ }catch(error){
+  return "";
+ }
+}
+
 /* نمایش و فیلتر محصولات */
 function renderProducts(){
  const q=document.getElementById("search").value.trim().toLowerCase();
@@ -634,11 +707,35 @@ function renderProducts(){
    ?`<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='📦'">`
    :"📦";
 
+  /* لینک ویدیو قبل از ساخت iframe بررسی می‌شود؛ لینک‌های غیرمجاز نمایش داده نمی‌شوند */
+  const videoEmbedUrl=getAparatEmbedUrl(p.video_url);
+  const safeProductId=String(p.id??"").replace(/[^A-Za-z0-9_-]/g,"");
+  const videoElementId="product-video-"+safeProductId;
+  const videoHTML=videoEmbedUrl
+   ?`<div class="product-video" id="${videoElementId}">
+       <div class="product-video-title">🎬 ویدیوی معرفی محصول</div>
+       <iframe
+        src="${escapeHTML(videoEmbedUrl)}"
+        title="ویدیوی معرفی ${escapeHTML(p.name)}"
+        loading="lazy"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+     </div>`
+   :"";
+  const descriptionHTML=(p.description||videoEmbedUrl)
+   ?`<div class="description">
+       ${p.description?escapeHTML(p.description):""}
+       ${videoEmbedUrl?`<a class="video-description-link" href="#${videoElementId}">🎬 مشاهده ویدیوی معرفی محصول</a>`:""}
+     </div>`
+   :"";
+
   return `
    <div class="product">
     <div class="product-image">${imageHTML}</div>
+    ${videoHTML}
     <h3>${escapeHTML(p.name)}</h3>
-    ${p.description?`<div class="description">${escapeHTML(p.description)}</div>`:""}
+    ${descriptionHTML}
     <div class="price">${formatPrice(p.price)}</div>
     ${p.colors?`<div class="colors">رنگ‌ها: ${escapeHTML(p.colors)}</div>`:""}
     <div class="stock">موجودی: ${stock.toLocaleString("fa-IR")} عدد</div>
