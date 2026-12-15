@@ -42,8 +42,15 @@ async function isAdmin(request, env) {
     );
 
     const signature = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-    const padded = signature.padEnd(Math.ceil(signature.length / 4) * 4, "=");
-    const binary = Uint8Array.from(atob(padded), c => c.charCodeAt(0));
+    const padded = signature.padEnd(
+      Math.ceil(signature.length / 4) * 4,
+      "="
+    );
+
+    const binary = Uint8Array.from(
+      atob(padded),
+      c => c.charCodeAt(0)
+    );
 
     return await crypto.subtle.verify(
       "HMAC",
@@ -63,7 +70,31 @@ async function requireAdmin(request, env) {
       error: "برای این عملیات باید وارد مدیریت شوید"
     }, 401);
   }
+
   return null;
+}
+
+// اعتبارسنجی لینک ویدیوی آپارات
+function validateVideoUrl(value) {
+  const videoUrl = String(value || "").trim();
+
+  if (!videoUrl) return "";
+
+  try {
+    const url = new URL(videoUrl);
+
+    const validHost =
+      url.hostname === "aparat.com" ||
+      url.hostname.endsWith(".aparat.com");
+
+    if (url.protocol !== "https:" || !validHost) {
+      return null;
+    }
+
+    return url.href;
+  } catch {
+    return null;
+  }
 }
 
 // نمایش محصولات برای همه بازدیدکنندگان
@@ -73,9 +104,15 @@ export async function onRequestGet({ env }) {
       .prepare("SELECT * FROM products ORDER BY id DESC")
       .all();
 
-    return json({ success: true, products: results });
+    return json({
+      success: true,
+      products: results
+    });
   } catch (error) {
-    return json({ success: false, error: error.message }, 500);
+    return json({
+      success: false,
+      error: error.message
+    }, 500);
   }
 }
 
@@ -87,18 +124,39 @@ export async function onRequestPost({ request, env }) {
   try {
     const data = await request.json();
 
-    if (!data.name || !Number.isFinite(Number(data.price)) ||
-        Number(data.price) < 0) {
+    if (
+      !data.name ||
+      !Number.isFinite(Number(data.price)) ||
+      Number(data.price) < 0
+    ) {
       return json({
         success: false,
         error: "نام و قیمت معتبر الزامی است"
       }, 400);
     }
 
+    const videoUrl = validateVideoUrl(data.video_url);
+
+    if (videoUrl === null) {
+      return json({
+        success: false,
+        error: "لطفاً لینک معتبر ویدیوی آپارات وارد کنید."
+      }, 400);
+    }
+
     const result = await env.DB.prepare(`
       INSERT INTO products
-      (name, description, price, image_url, category, stock, colors)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
+      (
+        name,
+        description,
+        price,
+        image_url,
+        category,
+        stock,
+        colors,
+        video_url
+      )
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       String(data.name),
       String(data.description || ""),
@@ -106,15 +164,20 @@ export async function onRequestPost({ request, env }) {
       String(data.image_url || ""),
       String(data.category || ""),
       Math.max(0, Number(data.stock) || 0),
-      String(data.colors || "")
+      String(data.colors || ""),
+      videoUrl
     ).run();
 
     return json({
       success: true,
       id: result.meta.last_row_id
     });
+
   } catch (error) {
-    return json({ success: false, error: error.message }, 500);
+    return json({
+      success: false,
+      error: error.message
+    }, 500);
   }
 }
 
@@ -126,19 +189,37 @@ export async function onRequestPut({ request, env }) {
   try {
     const data = await request.json();
 
-    if (!data.id || !data.name ||
-        !Number.isFinite(Number(data.price)) ||
-        Number(data.price) < 0) {
+    if (
+      !data.id ||
+      !data.name ||
+      !Number.isFinite(Number(data.price)) ||
+      Number(data.price) < 0
+    ) {
       return json({
         success: false,
         error: "اطلاعات محصول معتبر نیست"
       }, 400);
     }
 
+    const videoUrl = validateVideoUrl(data.video_url);
+
+    if (videoUrl === null) {
+      return json({
+        success: false,
+        error: "لطفاً لینک معتبر ویدیوی آپارات وارد کنید."
+      }, 400);
+    }
+
     const result = await env.DB.prepare(`
       UPDATE products SET
-      name = ?, description = ?, price = ?,
-      image_url = ?, category = ?, stock = ?, colors = ?
+        name = ?,
+        description = ?,
+        price = ?,
+        image_url = ?,
+        category = ?,
+        stock = ?,
+        colors = ?,
+        video_url = ?
       WHERE id = ?
     `).bind(
       String(data.name),
@@ -148,6 +229,7 @@ export async function onRequestPut({ request, env }) {
       String(data.category || ""),
       Math.max(0, Number(data.stock) || 0),
       String(data.colors || ""),
+      videoUrl,
       Number(data.id)
     ).run();
 
@@ -155,8 +237,12 @@ export async function onRequestPut({ request, env }) {
       success: true,
       changes: result.meta.changes
     });
+
   } catch (error) {
-    return json({ success: false, error: error.message }, 500);
+    return json({
+      success: false,
+      error: error.message
+    }, 500);
   }
 }
 
@@ -170,7 +256,10 @@ export async function onRequestDelete({ request, env }) {
     const id = Number(data.id);
 
     if (!Number.isInteger(id) || id <= 0) {
-      return json({ success: false, error: "شناسه محصول معتبر نیست" }, 400);
+      return json({
+        success: false,
+        error: "شناسه محصول معتبر نیست"
+      }, 400);
     }
 
     const result = await env.DB.prepare(
@@ -181,7 +270,11 @@ export async function onRequestDelete({ request, env }) {
       success: true,
       changes: result.meta.changes
     });
+
   } catch (error) {
-    return json({ success: false, error: error.message }, 500);
+    return json({
+      success: false,
+      error: error.message
+    }, 500);
   }
 }
