@@ -123,9 +123,16 @@ textarea{grid-column:1/-1;min-height:85px;resize:vertical}
         </div>
       </div>
 
-      <input id="colors" placeholder="رنگ‌ها (مثلاً مشکی، سفید)">
-      <textarea id="description" placeholder="توضیحات محصول"></textarea>
-    </div>
+     <input id="colors" placeholder="رنگ‌ها (مثلاً مشکی، سفید)">
+
+<input
+  id="video_url"
+  type="url"
+  placeholder="لینک ویدیوی آپارات (اختیاری)"
+  dir="ltr"
+>
+
+<textarea id="description" placeholder="توضیحات محصول"></textarea>
 
     <div class="actions">
       <button class="btn save" id="saveBtn" type="submit">ثبت محصول</button>
@@ -245,6 +252,9 @@ function renderProducts() {
         <h3>${escapeHTML(p.name)}</h3>
         <p>قیمت: ${Number(p.price).toLocaleString("fa-IR")} تومان</p>
         <p>موجودی: ${Number(p.stock || 0).toLocaleString("fa-IR")}</p>
+        <p>
+  ${p.video_url ? "🎬 دارای ویدیو" : "ویدیو ندارد"}
+</p>
       </div>
 
       <div class="product-buttons">
@@ -318,8 +328,9 @@ $("productForm").addEventListener("submit", async event => {
     stock:Number($("stock").value || 0),
     image_url:$("image").value.trim(),
     colors:$("colors").value.trim(),
-    description:$("description").value.trim()
-  };
+    description:$("description").value.trim(),
+    video_url:$("video_url").value.trim()
+};
 
   if (!data.name || !Number.isFinite(data.price) || data.price < 0) {
     $("formMessage").textContent = "نام و قیمت معتبر وارد کن.";
@@ -388,8 +399,9 @@ $("products").addEventListener("click", async event => {
       $("imagePreviewText").textContent = "هنوز تصویری انتخاب نشده است.";
     }
 
-    $("colors").value = p.colors || "";
-    $("description").value = p.description || "";
+   $("colors").value = p.colors || "";
+$("description").value = p.description || "";
+$("video_url").value = p.video_url || "";
 
     $("formTitle").textContent = "ویرایش محصول";
     $("saveBtn").textContent = "ذخیره تغییرات";
